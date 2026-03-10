@@ -1,0 +1,47 @@
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <h1 class="title">Site Settings</h1>
+
+        <%= form_with model: @installation, url: admin_settings_path, method: :patch, class: "box" do |form| %>
+          <% if @installation.errors.any? %>
+            <div class="notification is-danger is-light">
+              <ul>
+                <% @installation.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <div class="field">
+            <label class="label">Site name</label>
+            <div class="control">
+              <%= form.text_field :site_name, class: "input", required: true %>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">Site URL</label>
+            <div class="control">
+              <%= form.url_field :site_url, class: "input", placeholder: "https://trocos.example.com" %>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">Seed balance for new members (hours)</label>
+            <div class="control">
+              <%= form.number_field :seed_balance, class: "input", step: 0.5, min: 0 %>
+            </div>
+            <p class="help">New members will receive this many hours when they sign up.</p>
+          </div>
+
+          <div class="field">
+            <%= form.submit "Save settings", class: "button is-primary" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

@@ -38,6 +38,9 @@ gem "pagy"
 # Forms
 gem "simple_form"
 
+# Time bank ledger (double-entry bookkeeping)
+gem "double_entry"
+
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 

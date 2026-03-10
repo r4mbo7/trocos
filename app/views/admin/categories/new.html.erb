@@ -1,0 +1,13 @@
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <h1 class="title">New category</h1>
+        <%= render "form", category: @category %>
+        <div class="mt-4">
+          <%= link_to "Back to categories", admin_categories_path %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

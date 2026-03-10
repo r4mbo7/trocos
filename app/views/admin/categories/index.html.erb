@@ -1,0 +1,38 @@
+<section class="section">
+  <div class="container">
+    <div class="level">
+      <div class="level-left">
+        <h1 class="title">Categories</h1>
+      </div>
+      <div class="level-right">
+        <%= link_to "New category", new_admin_category_path, class: "button is-primary" %>
+      </div>
+    </div>
+
+    <% if @categories.any? %>
+      <table class="table is-fullwidth is-striped">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Position</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @categories.each do |category| %>
+            <tr>
+              <td><%= category.name %></td>
+              <td><%= category.position %></td>
+              <td class="has-text-right">
+                <%= link_to "Edit", edit_admin_category_path(category), class: "button is-small" %>
+                <%= button_to "Delete", admin_category_path(category), method: :delete, class: "button is-small is-danger is-outlined", form: { data: { turbo_confirm: "Are you sure?" } } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="has-text-grey">No categories yet. Create one to get started.</p>
+    <% end %>
+  </div>
+</section>

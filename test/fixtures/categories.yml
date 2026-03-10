@@ -1,0 +1,11 @@
+development:
+  name: Development
+  position: 0
+
+design:
+  name: Design
+  position: 1
+
+marketing:
+  name: Marketing
+  position: 2

@@ -10,9 +10,21 @@ class User < ApplicationRecord
   validates :name, presence: true
   validates :email_address, presence: true, uniqueness: true
 
+  after_create_commit :enqueue_seed_time_balance
+
   scope :active, -> { where(active: true) }
+
+  def time_balance
+    DoubleEntry.account(:time_balance, scope: self).balance.to_f / 100
+  end
 
   def deactivated?
     !active?
+  end
+
+  private
+
+  def enqueue_seed_time_balance
+    SeedTimeBalanceJob.perform_later(self)
   end
 end

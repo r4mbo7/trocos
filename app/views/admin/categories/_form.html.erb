@@ -1,0 +1,29 @@
+<%= form_with model: [:admin, category], class: "box" do |form| %>
+  <% if category.errors.any? %>
+    <div class="notification is-danger is-light">
+      <ul>
+        <% category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <label class="label">Name</label>
+    <div class="control">
+      <%= form.text_field :name, class: "input", required: true, placeholder: "e.g., Development" %>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="label">Position</label>
+    <div class="control">
+      <%= form.number_field :position, class: "input", value: category.position || 0 %>
+    </div>
+  </div>
+
+  <div class="field">
+    <%= form.submit class: "button is-primary" %>
+  </div>
+<% end %>
