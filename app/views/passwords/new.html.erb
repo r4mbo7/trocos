@@ -1,0 +1,26 @@
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-5">
+        <h1 class="title">Forgot your password?</h1>
+
+        <%= form_with url: passwords_path, class: "box" do |form| %>
+          <div class="field">
+            <label class="label">Email</label>
+            <div class="control">
+              <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", class: "input", value: params[:email_address] %>
+            </div>
+          </div>
+
+          <div class="field">
+            <%= form.submit "Email reset instructions", class: "button is-primary is-fullwidth" %>
+          </div>
+        <% end %>
+
+        <div class="has-text-centered mt-4">
+          <%= link_to "Back to sign in", new_session_path %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

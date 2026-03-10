@@ -1,0 +1,13 @@
+github_alice:
+  user: one
+  provider: github
+  uid: "12345"
+  email: one@example.com
+  name: Alice
+
+discord_bob:
+  user: two
+  provider: discord
+  uid: "67890"
+  email: two@example.com
+  name: Bob

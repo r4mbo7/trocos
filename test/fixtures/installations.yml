@@ -1,0 +1,3 @@
+default:
+  site_name: TrocOS Test
+  seed_balance: 5.0
