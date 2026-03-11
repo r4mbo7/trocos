@@ -6,7 +6,8 @@ class OauthCallbacksController < ApplicationController
     identity = Identity.find_or_initialize_by(provider: auth.provider, uid: auth.uid)
 
     if identity.user.nil?
-      user = User.find_by(email_address: auth.info.email)
+      email_verified = auth.info.email_verified || auth.provider == "github"
+      user = User.find_by(email_address: auth.info.email) if email_verified
       user ||= User.create!(
         email_address: auth.info.email,
         name: auth.info.name || auth.info.email.split("@").first,
@@ -16,6 +17,11 @@ class OauthCallbacksController < ApplicationController
     end
 
     identity.update!(email: auth.info.email, name: auth.info.name)
+
+    if identity.user.deactivated?
+      redirect_to new_session_path, alert: "Your account has been deactivated."
+      return
+    end
 
     start_new_session_for(identity.user)
     redirect_to root_path, notice: "Signed in with #{auth.provider.capitalize}"

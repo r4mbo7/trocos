@@ -2,6 +2,7 @@ class ListingsController < ApplicationController
   include Pagy::Method
 
   before_action :set_listing, only: [ :edit, :update, :destroy, :toggle ]
+  before_action :authorize_listing!, only: [ :edit, :update, :destroy, :toggle ]
 
   def index
     listings = Listing.active.includes(:user, :category).recent
@@ -31,12 +32,10 @@ class ListingsController < ApplicationController
   end
 
   def edit
-    authorize_listing!
     @categories = Category.ordered
   end
 
   def update
-    authorize_listing!
     if @listing.update(listing_params)
       redirect_to my_listings_path, notice: "Listing updated."
     else
@@ -46,13 +45,11 @@ class ListingsController < ApplicationController
   end
 
   def destroy
-    authorize_listing!
     @listing.destroy
     redirect_to my_listings_path, notice: "Listing deleted."
   end
 
   def toggle
-    authorize_listing!
     @listing.update!(active: !@listing.active?)
     redirect_to my_listings_path, notice: "Listing #{@listing.active? ? 'activated' : 'deactivated'}."
   end

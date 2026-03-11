@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: trocos_postgres
+    environment:
+      POSTGRES_USER: trocos
+      POSTGRES_PASSWORD: trocos
+      POSTGRES_DB: trocos_development
+    ports:
+      - "5432:5432"
+    volumes:
+      - trocos_pgdata:/var/lib/postgresql/data
+
+volumes:
+  trocos_pgdata:

@@ -14,6 +14,7 @@ class Exchange < ApplicationRecord
 
   validates :hours, presence: true, numericality: { greater_than: 0 }
   validate :provider_and_receiver_differ
+  validate :creator_must_be_participant
 
   scope :pending_for, ->(user) {
     where(status: [ :pending, :provider_confirmed, :receiver_confirmed ])
@@ -27,21 +28,19 @@ class Exchange < ApplicationRecord
   scope :recent, -> { order(created_at: :desc) }
 
   def confirm_by(user)
-    raise "User is not a party to this exchange" unless party?(user)
-    raise "Exchange is not confirmable" unless confirmable?
+    with_lock do
+      raise "User is not a party to this exchange" unless party?(user)
+      raise "Exchange is not confirmable" unless confirmable?
 
-    if user.id == provider_id
-      update!(status: receiver_confirmed? ? :completed : :provider_confirmed,
-              confirmed_by_provider_at: Time.current)
-    elsif user.id == receiver_id
-      update!(status: provider_confirmed? ? :completed : :receiver_confirmed,
-              confirmed_by_receiver_at: Time.current)
-    end
+      attrs = if user.id == provider_id
+        { status: receiver_confirmed? ? :completed : :provider_confirmed, confirmed_by_provider_at: Time.current }
+      else
+        { status: provider_confirmed? ? :completed : :receiver_confirmed, confirmed_by_receiver_at: Time.current }
+      end
+      attrs[:completed_at] = Time.current if attrs[:status] == :completed
+      update!(attrs)
 
-    if completed?
-      self.completed_at = Time.current
-      save!
-      CompleteExchangeService.call(self)
+      CompleteExchangeService.call(self) if completed?
     end
   end
 
@@ -77,6 +76,13 @@ class Exchange < ApplicationRecord
   def provider_and_receiver_differ
     if provider_id.present? && provider_id == receiver_id
       errors.add(:base, "Provider and receiver must be different people")
+    end
+  end
+
+  def creator_must_be_participant
+    return unless created_by_id.present?
+    unless created_by_id == provider_id || created_by_id == receiver_id
+      errors.add(:base, "You must be a participant in this exchange")
     end
   end
 end
