@@ -1,0 +1,24 @@
+<section class="section">
+  <div class="container">
+    <h1 class="title">Members</h1>
+
+    <div class="columns is-multiline">
+      <% @members.each do |member| %>
+        <div class="column is-3">
+          <div class="card">
+            <div class="card-content">
+              <p class="title is-5">
+                <%= link_to member.name, member_path(member) %>
+              </p>
+              <% if member.bio.present? %>
+                <p class="is-size-7 has-text-grey"><%= truncate(member.bio, length: 80) %></p>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <%== @pagy.series_nav if @pagy.pages > 1 %>
+  </div>
+</section>

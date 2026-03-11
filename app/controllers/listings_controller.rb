@@ -1,0 +1,75 @@
+class ListingsController < ApplicationController
+  include Pagy::Method
+
+  before_action :set_listing, only: [ :edit, :update, :destroy, :toggle ]
+
+  def index
+    listings = Listing.active.includes(:user, :category).recent
+    listings = listings.where(kind: params[:kind]) if params[:kind].present?
+    listings = listings.where(category_id: params[:category_id]) if params[:category_id].present?
+    @pagy, @listings = pagy(:offset, listings)
+    @categories = Category.ordered
+  end
+
+  def my_listings
+    @listings = Current.session.user.listings.includes(:category).recent
+  end
+
+  def new
+    @listing = Current.session.user.listings.build
+    @categories = Category.ordered
+  end
+
+  def create
+    @listing = Current.session.user.listings.build(listing_params)
+    if @listing.save
+      redirect_to my_listings_path, notice: "Listing created."
+    else
+      @categories = Category.ordered
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def edit
+    authorize_listing!
+    @categories = Category.ordered
+  end
+
+  def update
+    authorize_listing!
+    if @listing.update(listing_params)
+      redirect_to my_listings_path, notice: "Listing updated."
+    else
+      @categories = Category.ordered
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    authorize_listing!
+    @listing.destroy
+    redirect_to my_listings_path, notice: "Listing deleted."
+  end
+
+  def toggle
+    authorize_listing!
+    @listing.update!(active: !@listing.active?)
+    redirect_to my_listings_path, notice: "Listing #{@listing.active? ? 'activated' : 'deactivated'}."
+  end
+
+  private
+
+  def set_listing
+    @listing = Listing.find(params[:id])
+  end
+
+  def authorize_listing!
+    unless @listing.user_id == Current.session.user.id
+      redirect_to listings_path, alert: "Not authorized."
+    end
+  end
+
+  def listing_params
+    params.require(:listing).permit(:title, :description, :kind, :category_id)
+  end
+end

@@ -6,6 +6,13 @@ Rails.application.routes.draw do
   # OAuth callbacks
   get "auth/:provider/callback", to: "oauth_callbacks#create"
   get "auth/failure", to: "oauth_callbacks#failure"
+  resources :listings, except: :show do
+    patch :toggle, on: :member
+  end
+  get "my-listings", to: "listings#my_listings", as: :my_listings
+
+  resources :members, only: [ :index, :show ]
+
   namespace :admin do
     resources :categories
     resource :settings, only: [ :edit, :update ]

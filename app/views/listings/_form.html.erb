@@ -1,0 +1,47 @@
+<%= form_with model: listing, class: "box" do |form| %>
+  <% if listing.errors.any? %>
+    <div class="notification is-danger is-light">
+      <ul>
+        <% listing.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <label class="label">Type</label>
+    <div class="control">
+      <div class="select is-fullwidth">
+        <%= form.select :kind, Listing.kinds.keys.map { |k| [k.capitalize, k] }, { prompt: "Select type" }, class: "input" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="label">Title</label>
+    <div class="control">
+      <%= form.text_field :title, class: "input", required: true, placeholder: "e.g., Rails Development", maxlength: 100 %>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="label">Category</label>
+    <div class="control">
+      <div class="select is-fullwidth">
+        <%= form.collection_select :category_id, @categories, :id, :name, { prompt: "Select category" }, class: "input" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="label">Description</label>
+    <div class="control">
+      <%= form.text_area :description, class: "textarea", placeholder: "Describe what you're offering or looking for...", maxlength: 2000 %>
+    </div>
+  </div>
+
+  <div class="field">
+    <%= form.submit class: "button is-primary" %>
+  </div>
+<% end %>

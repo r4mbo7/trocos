@@ -2,6 +2,7 @@ class User < ApplicationRecord
   has_secure_password
   has_many :sessions, dependent: :destroy
   has_many :identities, dependent: :destroy
+  has_many :listings, dependent: :destroy
 
   enum :role, { member: 0, admin: 1 }
 

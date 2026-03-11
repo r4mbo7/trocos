@@ -1,0 +1,70 @@
+<section class="section">
+  <div class="container">
+    <div class="level">
+      <div class="level-left">
+        <h1 class="title">Listings</h1>
+      </div>
+      <div class="level-right">
+        <%= link_to "New listing", new_listing_path, class: "button is-primary" %>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <ul>
+        <li class="<%= 'is-active' unless params[:kind].present? %>">
+          <%= link_to "All", listings_path(category_id: params[:category_id]) %>
+        </li>
+        <li class="<%= 'is-active' if params[:kind] == 'offer' %>">
+          <%= link_to "Offers", listings_path(kind: :offer, category_id: params[:category_id]) %>
+        </li>
+        <li class="<%= 'is-active' if params[:kind] == 'request' %>">
+          <%= link_to "Requests", listings_path(kind: :request, category_id: params[:category_id]) %>
+        </li>
+      </ul>
+    </div>
+
+    <% if @categories.any? %>
+      <div class="tags mb-4">
+        <%= link_to "All categories", listings_path(kind: params[:kind]), class: "tag #{params[:category_id].blank? ? 'is-primary' : 'is-light'}" %>
+        <% @categories.each do |category| %>
+          <%= link_to category.name, listings_path(kind: params[:kind], category_id: category.id), class: "tag #{params[:category_id].to_s == category.id.to_s ? 'is-primary' : 'is-light'}" %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if @listings.any? %>
+      <div class="columns is-multiline">
+        <% @listings.each do |listing| %>
+          <div class="column is-4">
+            <div class="card">
+              <div class="card-content">
+                <div class="media">
+                  <div class="media-content">
+                    <p class="title is-5"><%= listing.title %></p>
+                    <p class="subtitle is-6">
+                      <%= link_to listing.user.name, member_path(listing.user) %>
+                    </p>
+                  </div>
+                </div>
+                <div class="content">
+                  <p><%= truncate(listing.description, length: 150) %></p>
+                  <div class="tags">
+                    <span class="tag <%= listing.offer? ? 'is-success' : 'is-info' %>">
+                      <%= listing.kind.capitalize %>
+                    </span>
+                    <span class="tag is-light"><%= listing.category.name %></span>
+                  </div>
+                  <time class="is-size-7 has-text-grey"><%= time_ago_in_words(listing.created_at) %> ago</time>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <%== @pagy.series_nav if @pagy.pages > 1 %>
+    <% else %>
+      <p class="has-text-grey">No listings found.</p>
+    <% end %>
+  </div>
+</section>

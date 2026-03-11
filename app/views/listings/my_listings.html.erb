@@ -1,0 +1,51 @@
+<section class="section">
+  <div class="container">
+    <div class="level">
+      <div class="level-left">
+        <h1 class="title">My Listings</h1>
+      </div>
+      <div class="level-right">
+        <%= link_to "New listing", new_listing_path, class: "button is-primary" %>
+      </div>
+    </div>
+
+    <% if @listings.any? %>
+      <table class="table is-fullwidth is-striped">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @listings.each do |listing| %>
+            <tr>
+              <td><%= listing.title %></td>
+              <td>
+                <span class="tag <%= listing.offer? ? 'is-success' : 'is-info' %>">
+                  <%= listing.kind.capitalize %>
+                </span>
+              </td>
+              <td><%= listing.category.name %></td>
+              <td>
+                <span class="tag <%= listing.active? ? 'is-success is-light' : 'is-warning is-light' %>">
+                  <%= listing.active? ? 'Active' : 'Inactive' %>
+                </span>
+              </td>
+              <td class="has-text-right">
+                <%= button_to listing.active? ? "Deactivate" : "Activate", toggle_listing_path(listing), method: :patch, class: "button is-small" %>
+                <%= link_to "Edit", edit_listing_path(listing), class: "button is-small" %>
+                <%= button_to "Delete", listing_path(listing), method: :delete, class: "button is-small is-danger is-outlined", form: { data: { turbo_confirm: "Are you sure?" } } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="has-text-grey">You have no listings yet. <%= link_to "Create one", new_listing_path %>.</p>
+    <% end %>
+  </div>
+</section>
