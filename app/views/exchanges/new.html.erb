@@ -1,0 +1,65 @@
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <h1 class="title">New exchange</h1>
+
+        <%= form_with model: @exchange, class: "box" do |form| %>
+          <% if @exchange.errors.any? %>
+            <div class="notification is-danger is-light">
+              <ul>
+                <% @exchange.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <div class="field">
+            <label class="label">Provider (who did the work)</label>
+            <div class="control">
+              <div class="select is-fullwidth">
+                <%= form.select :provider_id,
+                  [[Current.session.user.name + " (me)", Current.session.user.id]] + @members.map { |m| [m.name, m.id] },
+                  { prompt: "Select provider" }, class: "input" %>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">Receiver (who received the help)</label>
+            <div class="control">
+              <div class="select is-fullwidth">
+                <%= form.select :receiver_id,
+                  [[Current.session.user.name + " (me)", Current.session.user.id]] + @members.map { |m| [m.name, m.id] },
+                  { prompt: "Select receiver" }, class: "input" %>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">Hours</label>
+            <div class="control">
+              <%= form.number_field :hours, class: "input", step: 0.5, min: 0.5, required: true, placeholder: "e.g., 2.0" %>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">Description</label>
+            <div class="control">
+              <%= form.text_area :description, class: "textarea", placeholder: "What was exchanged?" %>
+            </div>
+          </div>
+
+          <div class="field">
+            <%= form.submit "Create exchange", class: "button is-primary" %>
+          </div>
+        <% end %>
+
+        <div class="mt-4">
+          <%= link_to "Back to exchanges", exchanges_path %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

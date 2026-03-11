@@ -1,0 +1,41 @@
+<section class="section">
+  <div class="container">
+    <h1 class="title">All Exchanges</h1>
+
+    <% if @exchanges.any? %>
+      <table class="table is-fullwidth is-striped">
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Receiver</th>
+            <th>Hours</th>
+            <th>Status</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @exchanges.each do |exchange| %>
+            <tr>
+              <td><%= exchange.provider.name %></td>
+              <td><%= exchange.receiver.name %></td>
+              <td><%= exchange.hours %></td>
+              <td>
+                <% case exchange.status %>
+                <% when "completed" %>
+                  <span class="tag is-success">Completed</span>
+                <% when "cancelled" %>
+                  <span class="tag is-danger is-light">Cancelled</span>
+                <% else %>
+                  <span class="tag is-warning"><%= exchange.status.humanize %></span>
+                <% end %>
+              </td>
+              <td><%= exchange.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="has-text-grey">No exchanges yet.</p>
+    <% end %>
+  </div>
+</section>

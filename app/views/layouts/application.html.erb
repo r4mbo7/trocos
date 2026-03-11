@@ -33,6 +33,7 @@
             <%= link_to "Listings", listings_path, class: "navbar-item" %>
             <%= link_to "Members", members_path, class: "navbar-item" %>
             <%= link_to "My Listings", my_listings_path, class: "navbar-item" %>
+            <%= link_to "Exchanges", exchanges_path, class: "navbar-item" %>
           <% end %>
         </div>
       </div>
@@ -43,6 +44,7 @@
             <div class="buttons">
               <% if Current.session&.user&.admin? %>
                 <%= link_to "Categories", admin_categories_path, class: "button is-small is-info is-outlined" %>
+                <%= link_to "All Exchanges", admin_exchanges_path, class: "button is-small is-info is-outlined" %>
                 <%= link_to "Settings", edit_admin_settings_path, class: "button is-small is-info is-outlined" %>
               <% end %>
               <span class="navbar-item has-text-white"><%= Current.session&.user&.name %></span>

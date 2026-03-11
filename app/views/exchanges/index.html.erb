@@ -1,0 +1,59 @@
+<section class="section">
+  <div class="container">
+    <div class="level">
+      <div class="level-left">
+        <h1 class="title">My Exchanges</h1>
+      </div>
+      <div class="level-right">
+        <%= link_to "New exchange", new_exchange_path, class: "button is-primary" %>
+      </div>
+    </div>
+
+    <% if @exchanges.any? %>
+      <table class="table is-fullwidth is-striped">
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Receiver</th>
+            <th>Hours</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @exchanges.each do |exchange| %>
+            <tr>
+              <td><%= exchange.provider.name %></td>
+              <td><%= exchange.receiver.name %></td>
+              <td><%= exchange.hours %></td>
+              <td><%= truncate(exchange.description, length: 60) %></td>
+              <td>
+                <% case exchange.status %>
+                <% when "completed" %>
+                  <span class="tag is-success">Completed</span>
+                <% when "cancelled" %>
+                  <span class="tag is-danger is-light">Cancelled</span>
+                <% else %>
+                  <span class="tag is-warning">
+                    <%= exchange.status.humanize %>
+                  </span>
+                <% end %>
+              </td>
+              <td class="has-text-right">
+                <% if exchange.needs_confirmation_from?(Current.session.user) %>
+                  <%= button_to "Confirm", confirm_exchange_path(exchange), method: :patch, class: "button is-small is-success" %>
+                <% end %>
+                <% unless exchange.completed? || exchange.cancelled? %>
+                  <%= button_to "Cancel", cancel_exchange_path(exchange), method: :patch, class: "button is-small is-danger is-outlined", form: { data: { turbo_confirm: "Cancel this exchange?" } } %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="has-text-grey">No exchanges yet. <%= link_to "Create one", new_exchange_path %>.</p>
+    <% end %>
+  </div>
+</section>

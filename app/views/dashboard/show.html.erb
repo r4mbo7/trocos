@@ -9,6 +9,20 @@
           <p class="title"><%= number_with_precision(Current.session.user.time_balance, precision: 1) %> hours</p>
         </div>
       </div>
+      <div class="column is-4">
+        <div class="box has-text-centered">
+          <p class="heading">Pending Exchanges</p>
+          <p class="title"><%= @pending_exchanges.size %></p>
+        </div>
+      </div>
     </div>
+
+    <% pending_confirmations = @pending_exchanges.select { |e| e.needs_confirmation_from?(Current.session.user) } %>
+    <% if pending_confirmations.any? %>
+      <div class="notification is-warning is-light">
+        <strong>You have <%= pending_confirmations.size %> exchange(s) awaiting your confirmation.</strong>
+        <%= link_to "View exchanges", exchanges_path %>
+      </div>
+    <% end %>
   </div>
 </section>

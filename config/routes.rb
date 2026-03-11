@@ -13,8 +13,14 @@ Rails.application.routes.draw do
 
   resources :members, only: [ :index, :show ]
 
+  resources :exchanges, only: [ :index, :new, :create ] do
+    patch :confirm, on: :member
+    patch :cancel, on: :member
+  end
+
   namespace :admin do
     resources :categories
+    resources :exchanges, only: :index
     resource :settings, only: [ :edit, :update ]
   end
 

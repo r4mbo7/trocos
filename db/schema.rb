@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_10_170515) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_11_091654) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -58,6 +58,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_10_170515) do
     t.index ["account", "created_at"], name: "lines_account_created_at_idx"
     t.index ["scope", "account", "created_at"], name: "lines_scope_account_created_at_idx"
     t.index ["scope", "account", "id"], name: "lines_scope_account_id_idx"
+  end
+
+  create_table "exchanges", force: :cascade do |t|
+    t.datetime "cancelled_at"
+    t.datetime "completed_at"
+    t.datetime "confirmed_by_provider_at"
+    t.datetime "confirmed_by_receiver_at"
+    t.datetime "created_at", null: false
+    t.bigint "created_by_id", null: false
+    t.text "description"
+    t.decimal "hours", precision: 5, scale: 2, null: false
+    t.bigint "listing_id"
+    t.bigint "provider_id", null: false
+    t.bigint "receiver_id", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_by_id"], name: "index_exchanges_on_created_by_id"
+    t.index ["listing_id"], name: "index_exchanges_on_listing_id"
+    t.index ["provider_id"], name: "index_exchanges_on_provider_id"
+    t.index ["receiver_id"], name: "index_exchanges_on_receiver_id"
   end
 
   create_table "identities", force: :cascade do |t|
@@ -115,6 +135,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_10_170515) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "exchanges", "listings"
+  add_foreign_key "exchanges", "users", column: "created_by_id"
+  add_foreign_key "exchanges", "users", column: "provider_id"
+  add_foreign_key "exchanges", "users", column: "receiver_id"
   add_foreign_key "identities", "users"
   add_foreign_key "listings", "categories"
   add_foreign_key "listings", "users"

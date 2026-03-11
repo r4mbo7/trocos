@@ -1,0 +1,8 @@
+pending_exchange:
+  provider: one
+  receiver: two
+  created_by: one
+  hours: 2.0
+  description: Rails development help
+  status: 1
+  confirmed_by_provider_at: <%= Time.current %>

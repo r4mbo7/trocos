@@ -1,0 +1,14 @@
+<p>Hi <%= @recipient.name %>,</p>
+
+<p><%= @counterparty.name %> has recorded a time exchange that needs your confirmation:</p>
+
+<ul>
+  <li><strong>Provider:</strong> <%= @exchange.provider.name %></li>
+  <li><strong>Receiver:</strong> <%= @exchange.receiver.name %></li>
+  <li><strong>Hours:</strong> <%= @exchange.hours %></li>
+  <% if @exchange.description.present? %>
+    <li><strong>Description:</strong> <%= @exchange.description %></li>
+  <% end %>
+</ul>
+
+<p>Please sign in to confirm or cancel this exchange.</p>
