@@ -19,7 +19,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body class="is-flex is-flex-direction-column" style="min-height: 100vh;">
     <nav class="navbar is-dark" role="navigation" aria-label="main navigation">
       <div class="navbar-brand">
         <%= link_to root_path, class: "navbar-item" do %>
@@ -72,7 +72,9 @@
       </div>
     <% end %>
 
-    <%= yield %>
+    <div class="is-flex-grow-1">
+      <%= yield %>
+    </div>
 
     <footer class="footer">
       <div class="content has-text-centered">

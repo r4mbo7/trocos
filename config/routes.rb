@@ -19,7 +19,7 @@ Rails.application.routes.draw do
   end
 
   namespace :admin do
-    resource :dashboard, only: :show
+    resource :dashboard, only: :show, controller: "dashboard"
     resources :categories
     resources :exchanges, only: :index
     resources :members, only: :index do

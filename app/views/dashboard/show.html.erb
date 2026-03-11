@@ -6,7 +6,7 @@
       <div class="column is-4">
         <div class="box has-text-centered">
           <p class="heading">Your Balance</p>
-          <p class="title"><%= number_with_precision(Current.session.user.time_balance, precision: 1) %> hours</p>
+          <p class="title"><%= format_hours(Current.session.user.time_balance) %></p>
         </div>
       </div>
       <div class="column is-4">
