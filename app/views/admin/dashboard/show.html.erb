@@ -1,0 +1,39 @@
+<section class="section">
+  <div class="container">
+    <h1 class="title">Admin Dashboard</h1>
+
+    <div class="columns">
+      <div class="column is-3">
+        <div class="box has-text-centered">
+          <p class="heading">Active Members</p>
+          <p class="title"><%= @total_members %></p>
+        </div>
+      </div>
+      <div class="column is-3">
+        <div class="box has-text-centered">
+          <p class="heading">Completed Exchanges</p>
+          <p class="title"><%= @total_exchanges %></p>
+        </div>
+      </div>
+      <div class="column is-3">
+        <div class="box has-text-centered">
+          <p class="heading">Total Hours Exchanged</p>
+          <p class="title"><%= number_with_precision(@total_hours, precision: 1) %></p>
+        </div>
+      </div>
+      <div class="column is-3">
+        <div class="box has-text-centered">
+          <p class="heading">Pending Exchanges</p>
+          <p class="title"><%= @pending_exchanges %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <%= link_to "Manage Members", admin_members_path, class: "button" %>
+      <%= link_to "Manage Categories", admin_categories_path, class: "button" %>
+      <%= link_to "View All Exchanges", admin_exchanges_path, class: "button" %>
+      <%= link_to "Site Settings", edit_admin_settings_path, class: "button" %>
+    </div>
+  </div>
+</section>

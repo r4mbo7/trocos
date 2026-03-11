@@ -19,8 +19,13 @@ Rails.application.routes.draw do
   end
 
   namespace :admin do
+    resource :dashboard, only: :show
     resources :categories
     resources :exchanges, only: :index
+    resources :members, only: :index do
+      patch :deactivate, on: :member
+      patch :reactivate, on: :member
+    end
     resource :settings, only: [ :edit, :update ]
   end
 
