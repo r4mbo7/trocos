@@ -18,7 +18,7 @@ class User < ApplicationRecord
   scope :active, -> { where(active: true) }
 
   def time_balance
-    DoubleEntry.account(:time_balance, scope: self).balance.to_f / 100
+    DoubleEntry.account(:time_balance, scope: self).balance.to_f
   end
 
   def deactivated?
