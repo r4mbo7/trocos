@@ -45,7 +45,7 @@
               <% if Current.session&.user&.admin? %>
                 <%= link_to "Admin", admin_dashboard_path, class: "button is-small is-info" %>
               <% end %>
-              <span class="navbar-item has-text-white"><%= Current.session&.user&.name %></span>
+              <%= link_to Current.session&.user&.name, edit_profile_path, class: "navbar-item has-text-white" %>
               <%= button_to "Sign out", session_path, method: :delete, class: "button is-light is-small" %>
             </div>
           <% else %>

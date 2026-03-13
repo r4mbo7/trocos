@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   resource :session
   resource :registration, only: [ :new, :create ]
+  resource :profile, only: [ :edit, :update, :destroy ]
   resources :passwords, param: :token
 
   # OAuth callbacks

@@ -1,0 +1,64 @@
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-5">
+        <h1 class="title">Edit profile</h1>
+
+        <%= form_with model: @user, url: profile_path, method: :patch, class: "box" do |form| %>
+          <% if @user.errors.any? %>
+            <div class="notification is-danger is-light">
+              <ul>
+                <% @user.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <div class="field">
+            <label class="label">Name</label>
+            <div class="control">
+              <%= form.text_field :name, required: true, autofocus: true, class: "input" %>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">Email</label>
+            <div class="control">
+              <%= form.email_field :email_address, required: true, autocomplete: "username", class: "input" %>
+            </div>
+          </div>
+
+          <hr>
+          <p class="help mb-3">Leave password blank to keep your current password.</p>
+
+          <div class="field">
+            <label class="label">New password</label>
+            <div class="control">
+              <%= form.password_field :password, autocomplete: "new-password", placeholder: "New password", maxlength: 72, class: "input" %>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">Confirm new password</label>
+            <div class="control">
+              <%= form.password_field :password_confirmation, autocomplete: "new-password", placeholder: "Confirm new password", maxlength: 72, class: "input" %>
+            </div>
+          </div>
+
+          <div class="field">
+            <%= form.submit "Save changes", class: "button is-primary is-fullwidth" %>
+          </div>
+        <% end %>
+
+        <div class="box has-background-danger-light mt-5">
+          <h2 class="title is-5 has-text-danger">Delete account</h2>
+          <p class="mb-4">This will deactivate your account. This action cannot be undone.</p>
+          <%= button_to "Delete my account", profile_path, method: :delete,
+            class: "button is-danger",
+            data: { turbo_confirm: "Are you sure you want to delete your account? This cannot be undone." } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
