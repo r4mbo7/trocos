@@ -2,7 +2,7 @@
   <div class="container">
     <div class="columns is-centered">
       <div class="column is-5">
-        <h1 class="title">Create an account</h1>
+        <h1 class="title"><%= t("registrations.new.title") %></h1>
 
         <%= form_with model: @user, url: registration_path, class: "box" do |form| %>
           <% if @user.errors.any? %>
@@ -16,47 +16,47 @@
           <% end %>
 
           <div class="field">
-            <label class="label">Name</label>
+            <label class="label"><%= t("registrations.new.name") %></label>
             <div class="control">
-              <%= form.text_field :name, required: true, autofocus: true, placeholder: "Your name", class: "input" %>
+              <%= form.text_field :name, required: true, autofocus: true, class: "input" %>
             </div>
           </div>
 
           <div class="field">
-            <label class="label">Email</label>
+            <label class="label"><%= t("registrations.new.email") %></label>
             <div class="control">
               <%= form.email_field :email_address, required: true, autocomplete: "username", placeholder: "you@example.com", class: "input" %>
             </div>
           </div>
 
           <div class="field">
-            <label class="label">Password</label>
+            <label class="label"><%= t("registrations.new.password") %></label>
             <div class="control">
-              <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Choose a password", maxlength: 72, class: "input" %>
+              <%= form.password_field :password, required: true, autocomplete: "new-password", maxlength: 72, class: "input" %>
             </div>
           </div>
 
           <div class="field">
-            <label class="label">Confirm password</label>
+            <label class="label"><%= t("registrations.new.confirm_password") %></label>
             <div class="control">
-              <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Confirm your password", maxlength: 72, class: "input" %>
+              <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", maxlength: 72, class: "input" %>
             </div>
           </div>
 
           <div class="field">
-            <%= form.submit "Sign up", class: "button is-primary is-fullwidth" %>
+            <%= form.submit t("registrations.new.submit"), class: "button is-primary is-fullwidth" %>
           </div>
         <% end %>
 
         <div class="has-text-centered mt-4">
-          Already have an account? <%= link_to "Sign in", new_session_path %>
+          <%= t("registrations.new.already_have_account") %> <%= link_to t("registrations.new.sign_in"), new_session_path %>
         </div>
 
         <% if Rails.application.credentials.dig(:github, :client_id).present? ||
               Rails.application.credentials.dig(:discord, :client_id).present? ||
               Rails.application.credentials.dig(:slack, :client_id).present? %>
           <hr>
-          <p class="has-text-centered has-text-grey mb-3">Or sign up with</p>
+          <p class="has-text-centered has-text-grey mb-3"><%= t("registrations.new.or_sign_up_with") %></p>
           <div class="buttons is-centered">
             <% if Rails.application.credentials.dig(:github, :client_id).present? %>
               <%= button_to "GitHub", "/auth/github", method: :post, class: "button" %>

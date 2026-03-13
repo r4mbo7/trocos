@@ -2,10 +2,10 @@
   <div class="container">
     <div class="level">
       <div class="level-left">
-        <h1 class="title">Categories</h1>
+        <h1 class="title"><%= t("admin.categories.index.title") %></h1>
       </div>
       <div class="level-right">
-        <%= link_to "New category", new_admin_category_path, class: "button is-primary" %>
+        <%= link_to t("admin.categories.index.new_category"), new_admin_category_path, class: "button is-primary" %>
       </div>
     </div>
 
@@ -13,8 +13,8 @@
       <table class="table is-fullwidth is-striped">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Position</th>
+            <th><%= t("admin.categories.index.name") %></th>
+            <th><%= t("admin.categories.index.position") %></th>
             <th></th>
           </tr>
         </thead>
@@ -24,15 +24,15 @@
               <td><%= category.name %></td>
               <td><%= category.position %></td>
               <td class="has-text-right">
-                <%= link_to "Edit", edit_admin_category_path(category), class: "button is-small" %>
-                <%= button_to "Delete", admin_category_path(category), method: :delete, class: "button is-small is-danger is-outlined", form: { data: { turbo_confirm: "Are you sure?" } } %>
+                <%= link_to t("admin.categories.index.edit"), edit_admin_category_path(category), class: "button is-small" %>
+                <%= button_to t("admin.categories.index.delete"), admin_category_path(category), method: :delete, class: "button is-small is-danger is-outlined", form: { data: { turbo_confirm: t("admin.categories.index.confirm_delete") } } %>
               </td>
             </tr>
           <% end %>
         </tbody>
       </table>
     <% else %>
-      <p class="has-text-grey">No categories yet. Create one to get started.</p>
+      <p class="has-text-grey"><%= t("admin.categories.index.no_categories") %></p>
     <% end %>
   </div>
 </section>

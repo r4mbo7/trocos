@@ -9,15 +9,15 @@
           <% end %>
           <% if @member.external_profile_url.present? %>
             <p>
-              <%= link_to "External profile", @member.external_profile_url, target: "_blank", rel: "noopener" %>
+              <%= link_to t("members.show.external_profile"), @member.external_profile_url, target: "_blank", rel: "noopener" %>
             </p>
           <% end %>
-          <p class="is-size-7 has-text-grey mt-4">Member since <%= @member.created_at.strftime("%B %Y") %></p>
+          <p class="is-size-7 has-text-grey mt-4"><%= t("members.show.member_since", date: l(@member.created_at, format: "%B %Y")) %></p>
         </div>
       </div>
 
       <div class="column is-8">
-        <h3 class="title is-5">Listings</h3>
+        <h3 class="title is-5"><%= t("members.show.listings") %></h3>
         <% if @listings.any? %>
           <% @listings.each do |listing| %>
             <div class="box">
@@ -26,7 +26,7 @@
                   <div>
                     <p class="is-size-5 has-text-weight-bold"><%= listing.title %></p>
                     <div class="tags mt-1">
-                      <span class="tag <%= listing.offer? ? 'is-success' : 'is-info' %>"><%= listing.kind.capitalize %></span>
+                      <span class="tag <%= listing.offer? ? 'is-success' : 'is-info' %>"><%= t("listings.kinds.#{listing.kind}") %></span>
                       <span class="tag is-light"><%= listing.category.name %></span>
                     </div>
                   </div>
@@ -38,7 +38,7 @@
             </div>
           <% end %>
         <% else %>
-          <p class="has-text-grey">No active listings.</p>
+          <p class="has-text-grey"><%= t("members.show.no_listings") %></p>
         <% end %>
       </div>
     </div>

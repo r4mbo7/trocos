@@ -13,7 +13,7 @@ module Admin
     def create
       @category = Category.new(category_params)
       if @category.save
-        redirect_to admin_categories_path, notice: "Category created."
+        redirect_to admin_categories_path, notice: t("admin.categories.create.success")
       else
         render :new, status: :unprocessable_entity
       end
@@ -24,7 +24,7 @@ module Admin
 
     def update
       if @category.update(category_params)
-        redirect_to admin_categories_path, notice: "Category updated."
+        redirect_to admin_categories_path, notice: t("admin.categories.update.success")
       else
         render :edit, status: :unprocessable_entity
       end
@@ -32,9 +32,9 @@ module Admin
 
     def destroy
       if @category.destroy
-        redirect_to admin_categories_path, notice: "Category deleted."
+        redirect_to admin_categories_path, notice: t("admin.categories.destroy.success")
       else
-        redirect_to admin_categories_path, alert: "Cannot delete category: #{@category.errors.full_messages.join(', ')}"
+        redirect_to admin_categories_path, alert: t("admin.categories.destroy.error", errors: @category.errors.full_messages.join(", "))
       end
     end
 

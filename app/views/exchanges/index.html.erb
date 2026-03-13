@@ -2,10 +2,10 @@
   <div class="container">
     <div class="level">
       <div class="level-left">
-        <h1 class="title">My Exchanges</h1>
+        <h1 class="title"><%= t("exchanges.index.title") %></h1>
       </div>
       <div class="level-right">
-        <%= link_to "New exchange", new_exchange_path, class: "button is-primary" %>
+        <%= link_to t("exchanges.index.new_exchange"), new_exchange_path, class: "button is-primary" %>
       </div>
     </div>
 
@@ -13,11 +13,11 @@
       <table class="table is-fullwidth is-striped">
         <thead>
           <tr>
-            <th>Provider</th>
-            <th>Receiver</th>
-            <th>Hours</th>
-            <th>Description</th>
-            <th>Status</th>
+            <th><%= t("exchanges.index.provider") %></th>
+            <th><%= t("exchanges.index.receiver") %></th>
+            <th><%= t("exchanges.index.hours") %></th>
+            <th><%= t("exchanges.index.description") %></th>
+            <th><%= t("exchanges.index.status") %></th>
             <th></th>
           </tr>
         </thead>
@@ -31,9 +31,9 @@
               <td>
                 <% case exchange.status %>
                 <% when "completed" %>
-                  <span class="tag is-success">Completed</span>
+                  <span class="tag is-success"><%= t("exchanges.index.completed") %></span>
                 <% when "cancelled" %>
-                  <span class="tag is-danger is-light">Cancelled</span>
+                  <span class="tag is-danger is-light"><%= t("exchanges.index.cancelled") %></span>
                 <% else %>
                   <span class="tag is-warning">
                     <%= exchange.status.humanize %>
@@ -42,10 +42,10 @@
               </td>
               <td class="has-text-right">
                 <% if exchange.needs_confirmation_from?(Current.session.user) %>
-                  <%= button_to "Confirm", confirm_exchange_path(exchange), method: :patch, class: "button is-small is-success" %>
+                  <%= button_to t("exchanges.index.confirm"), confirm_exchange_path(exchange), method: :patch, class: "button is-small is-success" %>
                 <% end %>
                 <% unless exchange.completed? || exchange.cancelled? %>
-                  <%= button_to "Cancel", cancel_exchange_path(exchange), method: :patch, class: "button is-small is-danger is-outlined", form: { data: { turbo_confirm: "Cancel this exchange?" } } %>
+                  <%= button_to t("exchanges.index.cancel"), cancel_exchange_path(exchange), method: :patch, class: "button is-small is-danger is-outlined", form: { data: { turbo_confirm: t("exchanges.index.cancel_confirm") } } %>
                 <% end %>
               </td>
             </tr>
@@ -53,7 +53,7 @@
         </tbody>
       </table>
     <% else %>
-      <p class="has-text-grey">No exchanges yet. <%= link_to "Create one", new_exchange_path %>.</p>
+      <p class="has-text-grey"><%= t("exchanges.index.no_exchanges") %> <%= link_to t("exchanges.index.create_one"), new_exchange_path %>.</p>
     <% end %>
   </div>
 </section>

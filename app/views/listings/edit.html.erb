@@ -2,10 +2,10 @@
   <div class="container">
     <div class="columns is-centered">
       <div class="column is-6">
-        <h1 class="title">Edit listing</h1>
+        <h1 class="title"><%= t("listings.edit.title") %></h1>
         <%= render "form", listing: @listing %>
         <div class="mt-4">
-          <%= link_to "Back to my listings", my_listings_path %>
+          <%= link_to t("listings.edit.back"), my_listings_path %>
         </div>
       </div>
     </div>

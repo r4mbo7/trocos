@@ -24,7 +24,7 @@ class ListingsController < ApplicationController
   def create
     @listing = Current.session.user.listings.build(listing_params)
     if @listing.save
-      redirect_to my_listings_path, notice: "Listing created."
+      redirect_to my_listings_path, notice: t("listings.create.success")
     else
       @categories = Category.ordered
       render :new, status: :unprocessable_entity
@@ -37,7 +37,7 @@ class ListingsController < ApplicationController
 
   def update
     if @listing.update(listing_params)
-      redirect_to my_listings_path, notice: "Listing updated."
+      redirect_to my_listings_path, notice: t("listings.update.success")
     else
       @categories = Category.ordered
       render :edit, status: :unprocessable_entity
@@ -46,12 +46,12 @@ class ListingsController < ApplicationController
 
   def destroy
     @listing.destroy
-    redirect_to my_listings_path, notice: "Listing deleted."
+    redirect_to my_listings_path, notice: t("listings.destroy.success")
   end
 
   def toggle
     @listing.update!(active: !@listing.active?)
-    redirect_to my_listings_path, notice: "Listing #{@listing.active? ? 'activated' : 'deactivated'}."
+    redirect_to my_listings_path, notice: t(@listing.active? ? "listings.toggle.activated" : "listings.toggle.deactivated")
   end
 
   private
@@ -62,7 +62,7 @@ class ListingsController < ApplicationController
 
   def authorize_listing!
     unless @listing.user_id == Current.session.user.id
-      redirect_to listings_path, alert: "Not authorized."
+      redirect_to listings_path, alert: t("listings.not_authorized")
     end
   end
 

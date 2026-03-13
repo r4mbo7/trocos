@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>">
   <head>
     <title><%= content_for(:title) || "TrocOS" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -30,10 +30,10 @@
       <div class="navbar-menu">
         <div class="navbar-start">
           <% if authenticated? %>
-            <%= link_to "Listings", listings_path, class: "navbar-item" %>
-            <%= link_to "Members", members_path, class: "navbar-item" %>
-            <%= link_to "My Listings", my_listings_path, class: "navbar-item" %>
-            <%= link_to "Exchanges", exchanges_path, class: "navbar-item" %>
+            <%= link_to t("layouts.navbar.listings"), listings_path, class: "navbar-item" %>
+            <%= link_to t("layouts.navbar.members"), members_path, class: "navbar-item" %>
+            <%= link_to t("layouts.navbar.my_listings"), my_listings_path, class: "navbar-item" %>
+            <%= link_to t("layouts.navbar.exchanges"), exchanges_path, class: "navbar-item" %>
           <% end %>
         </div>
       </div>
@@ -43,15 +43,15 @@
           <% if authenticated? %>
             <div class="buttons">
               <% if Current.session&.user&.admin? %>
-                <%= link_to "Admin", admin_dashboard_path, class: "button is-small is-info" %>
+                <%= link_to t("layouts.navbar.admin"), admin_dashboard_path, class: "button is-small is-info" %>
               <% end %>
               <%= link_to Current.session&.user&.name, edit_profile_path, class: "navbar-item has-text-white" %>
-              <%= button_to "Sign out", session_path, method: :delete, class: "button is-light is-small" %>
+              <%= button_to t("layouts.navbar.sign_out"), session_path, method: :delete, class: "button is-light is-small" %>
             </div>
           <% else %>
             <div class="buttons">
-              <%= link_to "Sign up", new_registration_path, class: "button is-primary" %>
-              <%= link_to "Sign in", new_session_path, class: "button is-light" %>
+              <%= link_to t("layouts.navbar.sign_up"), new_registration_path, class: "button is-primary" %>
+              <%= link_to t("layouts.navbar.sign_in"), new_session_path, class: "button is-light" %>
             </div>
           <% end %>
         </div>
@@ -78,7 +78,7 @@
 
     <footer class="footer">
       <div class="content has-text-centered">
-        <p><strong>TrocOS</strong> — Community time banking</p>
+        <p><strong>TrocOS</strong> — <%= t("layouts.footer.tagline") %></p>
       </div>
     </footer>
   </body>

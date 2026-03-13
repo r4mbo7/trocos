@@ -10,14 +10,14 @@
   <% end %>
 
   <div class="field">
-    <label class="label">Name</label>
+    <label class="label"><%= t("admin.categories.form.name") %></label>
     <div class="control">
-      <%= form.text_field :name, class: "input", required: true, placeholder: "e.g., Development" %>
+      <%= form.text_field :name, class: "input", required: true %>
     </div>
   </div>
 
   <div class="field">
-    <label class="label">Position</label>
+    <label class="label"><%= t("admin.categories.form.position") %></label>
     <div class="control">
       <%= form.number_field :position, class: "input", value: category.position || 0 %>
     </div>

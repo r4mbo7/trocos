@@ -1,16 +1,16 @@
 <section class="section">
   <div class="container">
-    <h1 class="title">All Exchanges</h1>
+    <h1 class="title"><%= t("admin.dashboard.show.view_all_exchanges") %></h1>
 
     <% if @exchanges.any? %>
       <table class="table is-fullwidth is-striped">
         <thead>
           <tr>
-            <th>Provider</th>
-            <th>Receiver</th>
-            <th>Hours</th>
-            <th>Status</th>
-            <th>Created</th>
+            <th><%= t("exchanges.index.provider") %></th>
+            <th><%= t("exchanges.index.receiver") %></th>
+            <th><%= t("exchanges.index.hours") %></th>
+            <th><%= t("exchanges.index.status") %></th>
+            <th><%= t("admin.members.index.joined") %></th>
           </tr>
         </thead>
         <tbody>
@@ -22,9 +22,9 @@
               <td>
                 <% case exchange.status %>
                 <% when "completed" %>
-                  <span class="tag is-success">Completed</span>
+                  <span class="tag is-success"><%= t("exchanges.index.completed") %></span>
                 <% when "cancelled" %>
-                  <span class="tag is-danger is-light">Cancelled</span>
+                  <span class="tag is-danger is-light"><%= t("exchanges.index.cancelled") %></span>
                 <% else %>
                   <span class="tag is-warning"><%= exchange.status.humanize %></span>
                 <% end %>
@@ -35,7 +35,7 @@
         </tbody>
       </table>
     <% else %>
-      <p class="has-text-grey">No exchanges yet.</p>
+      <p class="has-text-grey"><%= t("exchanges.index.no_exchanges") %></p>
     <% end %>
   </div>
 </section>

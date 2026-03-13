@@ -10,38 +10,38 @@
   <% end %>
 
   <div class="field">
-    <label class="label">Type</label>
+    <label class="label"><%= t("listings.form.type") %></label>
     <div class="control">
       <div class="select is-fullwidth">
-        <%= form.select :kind, Listing.kinds.keys.map { |k| [k.capitalize, k] }, { prompt: "Select type" }, class: "input" %>
+        <%= form.select :kind, Listing.kinds.keys.map { |k| [t("listings.kinds.#{k}"), k] }, { prompt: t("listings.form.select_type") }, class: "input" %>
       </div>
     </div>
   </div>
 
   <div class="field">
-    <label class="label">Title</label>
+    <label class="label"><%= t("listings.form.title") %></label>
     <div class="control">
-      <%= form.text_field :title, class: "input", required: true, placeholder: "e.g., Rails Development", maxlength: 100 %>
+      <%= form.text_field :title, class: "input", required: true, maxlength: 100 %>
     </div>
   </div>
 
   <div class="field">
-    <label class="label">Category</label>
+    <label class="label"><%= t("listings.form.category") %></label>
     <div class="control">
       <div class="select is-fullwidth">
-        <%= form.collection_select :category_id, @categories, :id, :name, { prompt: "Select category" }, class: "input" %>
+        <%= form.collection_select :category_id, @categories, :id, :name, { prompt: t("listings.form.select_category") }, class: "input" %>
       </div>
     </div>
   </div>
 
   <div class="field">
-    <label class="label">Description</label>
+    <label class="label"><%= t("listings.form.description") %></label>
     <div class="control">
-      <%= form.text_area :description, class: "textarea", placeholder: "Describe what you're offering or looking for...", maxlength: 2000 %>
+      <%= form.text_area :description, class: "textarea", placeholder: t("listings.form.description_placeholder"), maxlength: 2000 %>
     </div>
   </div>
 
   <div class="field">
-    <%= form.submit class: "button is-primary" %>
+    <%= form.submit t("listings.form.submit_#{listing.persisted? ? 'update' : 'create'}"), class: "button is-primary" %>
   </div>
 <% end %>

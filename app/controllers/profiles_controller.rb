@@ -6,7 +6,7 @@ class ProfilesController < ApplicationController
 
   def update
     if @user.update(profile_params)
-      redirect_to edit_profile_path, notice: "Profile updated successfully."
+      redirect_to edit_profile_path, notice: t("profiles.update.success")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -16,7 +16,7 @@ class ProfilesController < ApplicationController
     @user.sessions.destroy_all
     @user.update!(active: false)
     cookies.delete(:session_id)
-    redirect_to root_path, notice: "Your account has been deleted."
+    redirect_to root_path, notice: t("profiles.destroy.success")
   end
 
   private
@@ -26,7 +26,7 @@ class ProfilesController < ApplicationController
   end
 
   def profile_params
-    permitted = params.require(:user).permit(:name, :email_address, :password, :password_confirmation)
+    permitted = params.require(:user).permit(:name, :email_address, :password, :password_confirmation, :locale)
     permitted.delete(:password) if permitted[:password].blank?
     permitted.delete(:password_confirmation) if permitted[:password].blank?
     permitted

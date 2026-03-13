@@ -25,7 +25,7 @@ class ExchangesController < ApplicationController
 
     if @exchange.save
       ExchangeNotificationJob.perform_later(@exchange)
-      redirect_to exchanges_path, notice: "Exchange created. Waiting for confirmation."
+      redirect_to exchanges_path, notice: t("exchanges.create.success")
     else
       @members = User.active.where.not(id: current_user.id).order(:name)
       render :new, status: :unprocessable_entity
@@ -36,21 +36,21 @@ class ExchangesController < ApplicationController
     if @exchange.needs_confirmation_from?(current_user)
       @exchange.confirm_by(current_user)
       if @exchange.completed?
-        redirect_to exchanges_path, notice: "Exchange completed! Balances updated."
+        redirect_to exchanges_path, notice: t("exchanges.confirm.completed")
       else
-        redirect_to exchanges_path, notice: "Exchange confirmed."
+        redirect_to exchanges_path, notice: t("exchanges.confirm.confirmed")
       end
     else
-      redirect_to exchanges_path, alert: "You cannot confirm this exchange."
+      redirect_to exchanges_path, alert: t("exchanges.confirm.not_authorized")
     end
   end
 
   def cancel
     if @exchange.completed? || @exchange.cancelled?
-      redirect_to exchanges_path, alert: "This exchange cannot be cancelled."
+      redirect_to exchanges_path, alert: t("exchanges.cancel.not_allowed")
     else
       @exchange.cancel_by(current_user)
-      redirect_to exchanges_path, notice: "Exchange cancelled."
+      redirect_to exchanges_path, notice: t("exchanges.cancel.success")
     end
   rescue RuntimeError => e
     redirect_to exchanges_path, alert: e.message

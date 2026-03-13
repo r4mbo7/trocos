@@ -19,15 +19,15 @@ class OauthCallbacksController < ApplicationController
     identity.update!(email: auth.info.email, name: auth.info.name)
 
     if identity.user.deactivated?
-      redirect_to new_session_path, alert: "Your account has been deactivated."
+      redirect_to new_session_path, alert: t("oauth.deactivated")
       return
     end
 
     start_new_session_for(identity.user)
-    redirect_to root_path, notice: "Signed in with #{auth.provider.capitalize}"
+    redirect_to root_path, notice: t("oauth.success", provider: auth.provider.capitalize)
   end
 
   def failure
-    redirect_to new_session_path, alert: "Authentication failed: #{params[:message]}"
+    redirect_to new_session_path, alert: t("oauth.failure", message: params[:message])
   end
 end

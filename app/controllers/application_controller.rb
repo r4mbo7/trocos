@@ -6,4 +6,13 @@ class ApplicationController < ActionController::Base
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
+
+  around_action :switch_locale
+
+  private
+
+  def switch_locale(&action)
+    locale = Current.user&.locale || I18n.default_locale
+    I18n.with_locale(locale, &action)
+  end
 end

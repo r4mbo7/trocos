@@ -2,39 +2,39 @@
   <div class="container">
     <div class="columns is-centered">
       <div class="column is-5">
-        <h1 class="title">Sign in</h1>
+        <h1 class="title"><%= t("sessions.new.title") %></h1>
 
         <%= form_with url: session_path, class: "box" do |form| %>
           <div class="field">
-            <label class="label">Email</label>
+            <label class="label"><%= t("sessions.new.email") %></label>
             <div class="control">
               <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", class: "input", value: params[:email_address] %>
             </div>
           </div>
 
           <div class="field">
-            <label class="label">Password</label>
+            <label class="label"><%= t("sessions.new.password") %></label>
             <div class="control">
-              <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Your password", maxlength: 72, class: "input" %>
+              <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72, class: "input" %>
             </div>
           </div>
 
           <div class="field">
-            <%= form.submit "Sign in", class: "button is-primary is-fullwidth" %>
+            <%= form.submit t("sessions.new.submit"), class: "button is-primary is-fullwidth" %>
           </div>
         <% end %>
 
         <div class="has-text-centered mt-4">
-          <%= link_to "Forgot password?", new_password_path %>
+          <%= link_to t("sessions.new.forgot_password"), new_password_path %>
           <span class="mx-2">&middot;</span>
-          <%= link_to "Create an account", new_registration_path %>
+          <%= link_to t("sessions.new.create_account"), new_registration_path %>
         </div>
 
         <% if Rails.application.credentials.dig(:github, :client_id).present? ||
               Rails.application.credentials.dig(:discord, :client_id).present? ||
               Rails.application.credentials.dig(:slack, :client_id).present? %>
           <hr>
-          <p class="has-text-centered has-text-grey mb-3">Or sign in with</p>
+          <p class="has-text-centered has-text-grey mb-3"><%= t("sessions.new.or_sign_in_with") %></p>
           <div class="buttons is-centered">
             <% if Rails.application.credentials.dig(:github, :client_id).present? %>
               <%= button_to "GitHub", "/auth/github", method: :post, class: "button" %>

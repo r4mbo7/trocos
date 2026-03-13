@@ -2,10 +2,10 @@
   <div class="container">
     <div class="level">
       <div class="level-left">
-        <h1 class="title">My Listings</h1>
+        <h1 class="title"><%= t("listings.my_listings.title") %></h1>
       </div>
       <div class="level-right">
-        <%= link_to "New listing", new_listing_path, class: "button is-primary" %>
+        <%= link_to t("listings.my_listings.new_listing"), new_listing_path, class: "button is-primary" %>
       </div>
     </div>
 
@@ -13,10 +13,10 @@
       <table class="table is-fullwidth is-striped">
         <thead>
           <tr>
-            <th>Title</th>
-            <th>Type</th>
-            <th>Category</th>
-            <th>Status</th>
+            <th><%= t("listings.form.title") %></th>
+            <th><%= t("listings.my_listings.type") %></th>
+            <th><%= t("listings.my_listings.category") %></th>
+            <th><%= t("listings.my_listings.status") %></th>
             <th></th>
           </tr>
         </thead>
@@ -26,26 +26,26 @@
               <td><%= listing.title %></td>
               <td>
                 <span class="tag <%= listing.offer? ? 'is-success' : 'is-info' %>">
-                  <%= listing.kind.capitalize %>
+                  <%= t("listings.kinds.#{listing.kind}") %>
                 </span>
               </td>
               <td><%= listing.category.name %></td>
               <td>
                 <span class="tag <%= listing.active? ? 'is-success is-light' : 'is-warning is-light' %>">
-                  <%= listing.active? ? 'Active' : 'Inactive' %>
+                  <%= listing.active? ? t("listings.my_listings.active") : t("listings.my_listings.inactive") %>
                 </span>
               </td>
               <td class="has-text-right">
-                <%= button_to listing.active? ? "Deactivate" : "Activate", toggle_listing_path(listing), method: :patch, class: "button is-small" %>
-                <%= link_to "Edit", edit_listing_path(listing), class: "button is-small" %>
-                <%= button_to "Delete", listing_path(listing), method: :delete, class: "button is-small is-danger is-outlined", form: { data: { turbo_confirm: "Are you sure?" } } %>
+                <%= button_to listing.active? ? t("listings.my_listings.deactivate") : t("listings.my_listings.activate"), toggle_listing_path(listing), method: :patch, class: "button is-small" %>
+                <%= link_to t("listings.my_listings.edit"), edit_listing_path(listing), class: "button is-small" %>
+                <%= button_to t("listings.my_listings.delete"), listing_path(listing), method: :delete, class: "button is-small is-danger is-outlined", form: { data: { turbo_confirm: t("listings.my_listings.confirm_delete") } } %>
               </td>
             </tr>
           <% end %>
         </tbody>
       </table>
     <% else %>
-      <p class="has-text-grey">You have no listings yet. <%= link_to "Create one", new_listing_path %>.</p>
+      <p class="has-text-grey"><%= t("listings.my_listings.no_listings") %> <%= link_to t("listings.my_listings.create_one"), new_listing_path %>.</p>
     <% end %>
   </div>
 </section>

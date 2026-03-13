@@ -1,17 +1,17 @@
 <section class="section">
   <div class="container">
-    <h1 class="title">Welcome, <%= Current.session.user.name %></h1>
+    <h1 class="title"><%= t("dashboard.show.welcome", name: Current.session.user.name) %></h1>
 
     <div class="columns">
       <div class="column is-4">
         <div class="box has-text-centered">
-          <p class="heading">Your Balance</p>
+          <p class="heading"><%= t("dashboard.show.your_balance") %></p>
           <p class="title"><%= format_hours(Current.session.user.time_balance) %></p>
         </div>
       </div>
       <div class="column is-4">
         <div class="box has-text-centered">
-          <p class="heading">Pending Exchanges</p>
+          <p class="heading"><%= t("dashboard.show.pending_exchanges") %></p>
           <p class="title"><%= @pending_exchanges.size %></p>
         </div>
       </div>
@@ -20,8 +20,8 @@
     <% pending_confirmations = @pending_exchanges.select { |e| e.needs_confirmation_from?(Current.session.user) } %>
     <% if pending_confirmations.any? %>
       <div class="notification is-warning is-light">
-        <strong>You have <%= pending_confirmations.size %> exchange(s) awaiting your confirmation.</strong>
-        <%= link_to "View exchanges", exchanges_path %>
+        <strong><%= t("dashboard.show.awaiting_confirmation", count: pending_confirmations.size) %></strong>
+        <%= link_to t("dashboard.show.view_exchanges"), exchanges_path %>
       </div>
     <% end %>
   </div>

@@ -1,31 +1,267 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  languages:
+    en: "English"
+    fr: "Français"
+
+  layouts:
+    navbar:
+      listings: "Listings"
+      members: "Members"
+      my_listings: "My Listings"
+      exchanges: "Exchanges"
+      admin: "Admin"
+      sign_out: "Sign out"
+      sign_up: "Sign up"
+      sign_in: "Sign in"
+    footer:
+      tagline: "Community time banking"
+
+  dashboard:
+    show:
+      welcome: "Welcome, %{name}"
+      your_balance: "Your Balance"
+      pending_exchanges: "Pending Exchanges"
+      awaiting_confirmation:
+        one: "You have 1 exchange awaiting your confirmation."
+        other: "You have %{count} exchanges awaiting your confirmation."
+      view_exchanges: "View exchanges"
+
+  sessions:
+    new:
+      title: "Sign in"
+      email: "Email"
+      password: "Password"
+      submit: "Sign in"
+      forgot_password: "Forgot password?"
+      create_account: "Create an account"
+      or_sign_in_with: "Or sign in with"
+    create:
+      deactivated: "Your account has been deactivated."
+      invalid: "Try another email address or password."
+      rate_limited: "Try again later."
+
+  registrations:
+    new:
+      title: "Create an account"
+      name: "Name"
+      email: "Email"
+      password: "Password"
+      confirm_password: "Confirm password"
+      submit: "Sign up"
+      already_have_account: "Already have an account?"
+      sign_in: "Sign in"
+      or_sign_up_with: "Or sign up with"
+    create:
+      success: "Welcome to TrocOS!"
+
+  passwords:
+    new:
+      title: "Forgot your password?"
+      email: "Email"
+      submit: "Email reset instructions"
+      back_to_sign_in: "Back to sign in"
+    create:
+      success: "Password reset instructions sent (if user with that email address exists)."
+      rate_limited: "Try again later."
+    edit:
+      title: "Update your password"
+      new_password: "New password"
+      confirm_password: "Confirm new password"
+      submit: "Save"
+    update:
+      success: "Password has been reset."
+      mismatch: "Passwords did not match."
+      invalid_token: "Password reset link is invalid or has expired."
+
+  profiles:
+    edit:
+      title: "Edit profile"
+      name: "Name"
+      email: "Email"
+      password_hint: "Leave password blank to keep your current password."
+      new_password: "New password"
+      confirm_password: "Confirm new password"
+      language: "Language"
+      submit: "Save changes"
+      delete_account: "Delete account"
+      delete_warning: "This will deactivate your account. This action cannot be undone."
+      delete_button: "Delete my account"
+      delete_confirm: "Are you sure you want to delete your account? This cannot be undone."
+    update:
+      success: "Profile updated successfully."
+    destroy:
+      success: "Your account has been deleted."
+
+  listings:
+    index:
+      title: "Listings"
+      new_listing: "New listing"
+      all: "All"
+      offers: "Offers"
+      requests: "Requests"
+      all_categories: "All categories"
+      no_listings: "No listings found."
+      ago: "%{time} ago"
+    my_listings:
+      title: "My Listings"
+      new_listing: "New listing"
+      type: "Type"
+      category: "Category"
+      status: "Status"
+      active: "Active"
+      inactive: "Inactive"
+      deactivate: "Deactivate"
+      activate: "Activate"
+      edit: "Edit"
+      delete: "Delete"
+      confirm_delete: "Are you sure?"
+      no_listings: "You have no listings yet."
+      create_one: "Create one"
+    new:
+      title: "New listing"
+      back: "Back to my listings"
+    edit:
+      title: "Edit listing"
+      back: "Back to my listings"
+    kinds:
+      offer: "Offer"
+      request: "Request"
+    form:
+      type: "Type"
+      select_type: "Select type"
+      title: "Title"
+      category: "Category"
+      select_category: "Select category"
+      description: "Description"
+      description_placeholder: "Describe what you're offering or looking for..."
+      submit_create: "Create listing"
+      submit_update: "Update listing"
+    create:
+      success: "Listing created."
+    update:
+      success: "Listing updated."
+    destroy:
+      success: "Listing deleted."
+    toggle:
+      activated: "Listing activated."
+      deactivated: "Listing deactivated."
+    not_authorized: "Not authorized."
+
+  members:
+    index:
+      title: "Members"
+    show:
+      external_profile: "External profile"
+      member_since: "Member since %{date}"
+      listings: "Listings"
+      no_listings: "No active listings."
+
+  exchanges:
+    index:
+      title: "My Exchanges"
+      new_exchange: "New exchange"
+      provider: "Provider"
+      receiver: "Receiver"
+      hours: "Hours"
+      description: "Description"
+      status: "Status"
+      completed: "Completed"
+      cancelled: "Cancelled"
+      confirm: "Confirm"
+      cancel: "Cancel"
+      cancel_confirm: "Cancel this exchange?"
+      no_exchanges: "No exchanges yet."
+      create_one: "Create one"
+    new:
+      title: "New exchange"
+      provider_label: "Provider (who did the work)"
+      receiver_label: "Receiver (who received the help)"
+      me_suffix: "(me)"
+      select_provider: "Select provider"
+      select_receiver: "Select receiver"
+      hours: "Hours"
+      description: "Description"
+      description_placeholder: "What was exchanged?"
+      submit: "Create exchange"
+      back: "Back to exchanges"
+    create:
+      success: "Exchange created. Waiting for confirmation."
+    confirm:
+      completed: "Exchange completed! Balances updated."
+      confirmed: "Exchange confirmed."
+      not_authorized: "You cannot confirm this exchange."
+    cancel:
+      not_allowed: "This exchange cannot be cancelled."
+      success: "Exchange cancelled."
+
+  admin:
+    not_authorized: "You are not authorized to access this page."
+    dashboard:
+      show:
+        title: "Admin Dashboard"
+        active_members: "Active Members"
+        completed_exchanges: "Completed Exchanges"
+        total_hours: "Total Hours Exchanged"
+        pending_exchanges: "Pending Exchanges"
+        manage_members: "Manage Members"
+        manage_categories: "Manage Categories"
+        view_all_exchanges: "View All Exchanges"
+        site_settings: "Site Settings"
+    members:
+      index:
+        title: "Members"
+        name: "Name"
+        email: "Email"
+        role: "Role"
+        status: "Status"
+        joined: "Joined"
+        active: "Active"
+        deactivated: "Deactivated"
+        deactivate: "Deactivate"
+        reactivate: "Reactivate"
+        deactivate_confirm: "Deactivate %{name}? Their pending exchanges will be cancelled."
+      deactivate:
+        success: "%{name} has been deactivated."
+      reactivate:
+        success: "%{name} has been reactivated."
+    categories:
+      index:
+        title: "Categories"
+        new_category: "New category"
+        name: "Name"
+        position: "Position"
+        edit: "Edit"
+        delete: "Delete"
+        confirm_delete: "Are you sure?"
+        no_categories: "No categories yet. Create one to get started."
+      new:
+        title: "New category"
+        back: "Back to categories"
+      edit:
+        title: "Edit category"
+        back: "Back to categories"
+      form:
+        name: "Name"
+        position: "Position"
+      create:
+        success: "Category created."
+      update:
+        success: "Category updated."
+      destroy:
+        success: "Category deleted."
+        error: "Cannot delete category: %{errors}"
+    settings:
+      edit:
+        title: "Site Settings"
+        site_name: "Site name"
+        site_url: "Site URL"
+        seed_balance: "Seed balance for new members (hours)"
+        seed_balance_help: "New members will receive this many hours when they sign up."
+        submit: "Save settings"
+      update:
+        success: "Settings updated."
+
+  oauth:
+    success: "Signed in with %{provider}"
+    failure: "Authentication failed: %{message}"
+    deactivated: "Your account has been deactivated."

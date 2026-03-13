@@ -1,15 +1,15 @@
 <section class="section">
   <div class="container">
-    <h1 class="title">Members</h1>
+    <h1 class="title"><%= t("admin.members.index.title") %></h1>
 
     <table class="table is-fullwidth is-striped">
       <thead>
         <tr>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Role</th>
-          <th>Status</th>
-          <th>Joined</th>
+          <th><%= t("admin.members.index.name") %></th>
+          <th><%= t("admin.members.index.email") %></th>
+          <th><%= t("admin.members.index.role") %></th>
+          <th><%= t("admin.members.index.status") %></th>
+          <th><%= t("admin.members.index.joined") %></th>
           <th></th>
         </tr>
       </thead>
@@ -21,15 +21,15 @@
             <td><span class="tag <%= member.admin? ? 'is-info' : 'is-light' %>"><%= member.role %></span></td>
             <td>
               <span class="tag <%= member.active? ? 'is-success is-light' : 'is-danger is-light' %>">
-                <%= member.active? ? 'Active' : 'Deactivated' %>
+                <%= member.active? ? t("admin.members.index.active") : t("admin.members.index.deactivated") %>
               </span>
             </td>
             <td><%= member.created_at.strftime("%Y-%m-%d") %></td>
             <td class="has-text-right">
               <% if member.active? %>
-                <%= button_to "Deactivate", deactivate_admin_member_path(member), method: :patch, class: "button is-small is-danger is-outlined", form: { data: { turbo_confirm: "Deactivate #{member.name}? Their pending exchanges will be cancelled." } } %>
+                <%= button_to t("admin.members.index.deactivate"), deactivate_admin_member_path(member), method: :patch, class: "button is-small is-danger is-outlined", form: { data: { turbo_confirm: t("admin.members.index.deactivate_confirm", name: member.name) } } %>
               <% else %>
-                <%= button_to "Reactivate", reactivate_admin_member_path(member), method: :patch, class: "button is-small is-success is-outlined" %>
+                <%= button_to t("admin.members.index.reactivate"), reactivate_admin_member_path(member), method: :patch, class: "button is-small is-success is-outlined" %>
               <% end %>
             </td>
           </tr>

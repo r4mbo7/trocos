@@ -1,0 +1,322 @@
+fr:
+  date:
+    month_names: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+    abbr_month_names: [~, jan., fév., mar., avr., mai, juin, juil., août, sept., oct., nov., déc.]
+    day_names: [dimanche, lundi, mardi, mercredi, jeudi, vendredi, samedi]
+    abbr_day_names: [dim., lun., mar., mer., jeu., ven., sam.]
+    formats:
+      default: "%d/%m/%Y"
+      short: "%e %b"
+      long: "%e %B %Y"
+  time:
+    formats:
+      default: "%d %B %Y %Hh%M"
+      short: "%e %b %Hh%M"
+      long: "%A %e %B %Y %Hh%M"
+
+  datetime:
+    distance_in_words:
+      about_x_hours:
+        one: "environ une heure"
+        other: "environ %{count} heures"
+      about_x_months:
+        one: "environ un mois"
+        other: "environ %{count} mois"
+      about_x_years:
+        one: "environ un an"
+        other: "environ %{count} ans"
+      almost_x_years:
+        one: "presque un an"
+        other: "presque %{count} ans"
+      half_a_minute: "une demi-minute"
+      less_than_x_seconds:
+        one: "moins d'une seconde"
+        other: "moins de %{count} secondes"
+      less_than_x_minutes:
+        one: "moins d'une minute"
+        other: "moins de %{count} minutes"
+      over_x_years:
+        one: "plus d'un an"
+        other: "plus de %{count} ans"
+      x_seconds:
+        one: "1 seconde"
+        other: "%{count} secondes"
+      x_minutes:
+        one: "1 minute"
+        other: "%{count} minutes"
+      x_days:
+        one: "1 jour"
+        other: "%{count} jours"
+      x_months:
+        one: "1 mois"
+        other: "%{count} mois"
+      x_years:
+        one: "1 an"
+        other: "%{count} ans"
+
+  languages:
+    en: "English"
+    fr: "Français"
+
+  layouts:
+    navbar:
+      listings: "Annonces"
+      members: "Membres"
+      my_listings: "Mes annonces"
+      exchanges: "Échanges"
+      admin: "Admin"
+      sign_out: "Déconnexion"
+      sign_up: "S'inscrire"
+      sign_in: "Connexion"
+    footer:
+      tagline: "Banque de temps communautaire"
+
+  dashboard:
+    show:
+      welcome: "Bienvenue, %{name}"
+      your_balance: "Votre solde"
+      pending_exchanges: "Échanges en attente"
+      awaiting_confirmation:
+        one: "Vous avez 1 échange en attente de votre confirmation."
+        other: "Vous avez %{count} échanges en attente de votre confirmation."
+      view_exchanges: "Voir les échanges"
+
+  sessions:
+    new:
+      title: "Connexion"
+      email: "Courriel"
+      password: "Mot de passe"
+      submit: "Se connecter"
+      forgot_password: "Mot de passe oublié ?"
+      create_account: "Créer un compte"
+      or_sign_in_with: "Ou se connecter avec"
+    create:
+      deactivated: "Votre compte a été désactivé."
+      invalid: "Essayez une autre adresse courriel ou un autre mot de passe."
+      rate_limited: "Réessayez plus tard."
+
+  registrations:
+    new:
+      title: "Créer un compte"
+      name: "Nom"
+      email: "Courriel"
+      password: "Mot de passe"
+      confirm_password: "Confirmer le mot de passe"
+      submit: "S'inscrire"
+      already_have_account: "Vous avez déjà un compte ?"
+      sign_in: "Connexion"
+      or_sign_up_with: "Ou s'inscrire avec"
+    create:
+      success: "Bienvenue sur TrocOS !"
+
+  passwords:
+    new:
+      title: "Mot de passe oublié ?"
+      email: "Courriel"
+      submit: "Envoyer les instructions"
+      back_to_sign_in: "Retour à la connexion"
+    create:
+      success: "Instructions de réinitialisation envoyées (si un compte avec cette adresse existe)."
+      rate_limited: "Réessayez plus tard."
+    edit:
+      title: "Modifier votre mot de passe"
+      new_password: "Nouveau mot de passe"
+      confirm_password: "Confirmer le nouveau mot de passe"
+      submit: "Enregistrer"
+    update:
+      success: "Le mot de passe a été réinitialisé."
+      mismatch: "Les mots de passe ne correspondent pas."
+      invalid_token: "Le lien de réinitialisation est invalide ou a expiré."
+
+  profiles:
+    edit:
+      title: "Modifier le profil"
+      name: "Nom"
+      email: "Courriel"
+      password_hint: "Laissez vide pour garder votre mot de passe actuel."
+      new_password: "Nouveau mot de passe"
+      confirm_password: "Confirmer le nouveau mot de passe"
+      language: "Langue"
+      submit: "Enregistrer les modifications"
+      delete_account: "Supprimer le compte"
+      delete_warning: "Ceci désactivera votre compte. Cette action est irréversible."
+      delete_button: "Supprimer mon compte"
+      delete_confirm: "Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible."
+    update:
+      success: "Profil mis à jour avec succès."
+    destroy:
+      success: "Votre compte a été supprimé."
+
+  listings:
+    index:
+      title: "Annonces"
+      new_listing: "Nouvelle annonce"
+      all: "Toutes"
+      offers: "Offres"
+      requests: "Demandes"
+      all_categories: "Toutes les catégories"
+      no_listings: "Aucune annonce trouvée."
+      ago: "il y a %{time}"
+    my_listings:
+      title: "Mes annonces"
+      new_listing: "Nouvelle annonce"
+      type: "Type"
+      category: "Catégorie"
+      status: "Statut"
+      active: "Active"
+      inactive: "Inactive"
+      deactivate: "Désactiver"
+      activate: "Activer"
+      edit: "Modifier"
+      delete: "Supprimer"
+      confirm_delete: "Êtes-vous sûr ?"
+      no_listings: "Vous n'avez pas encore d'annonces."
+      create_one: "Créer une annonce"
+    new:
+      title: "Nouvelle annonce"
+      back: "Retour à mes annonces"
+    edit:
+      title: "Modifier l'annonce"
+      back: "Retour à mes annonces"
+    kinds:
+      offer: "Offre"
+      request: "Demande"
+    form:
+      type: "Type"
+      select_type: "Sélectionner le type"
+      title: "Titre"
+      category: "Catégorie"
+      select_category: "Sélectionner la catégorie"
+      description: "Description"
+      description_placeholder: "Décrivez ce que vous offrez ou recherchez..."
+      submit_create: "Créer l'annonce"
+      submit_update: "Modifier l'annonce"
+    create:
+      success: "Annonce créée."
+    update:
+      success: "Annonce mise à jour."
+    destroy:
+      success: "Annonce supprimée."
+    toggle:
+      activated: "Annonce activée."
+      deactivated: "Annonce désactivée."
+    not_authorized: "Non autorisé."
+
+  members:
+    index:
+      title: "Membres"
+    show:
+      external_profile: "Profil externe"
+      member_since: "Membre depuis %{date}"
+      listings: "Annonces"
+      no_listings: "Aucune annonce active."
+
+  exchanges:
+    index:
+      title: "Mes échanges"
+      new_exchange: "Nouvel échange"
+      provider: "Fournisseur"
+      receiver: "Bénéficiaire"
+      hours: "Heures"
+      description: "Description"
+      status: "Statut"
+      completed: "Terminé"
+      cancelled: "Annulé"
+      confirm: "Confirmer"
+      cancel: "Annuler"
+      cancel_confirm: "Annuler cet échange ?"
+      no_exchanges: "Aucun échange pour le moment."
+      create_one: "Créer un échange"
+    new:
+      title: "Nouvel échange"
+      provider_label: "Fournisseur (qui a fait le travail)"
+      receiver_label: "Bénéficiaire (qui a reçu l'aide)"
+      me_suffix: "(moi)"
+      select_provider: "Sélectionner le fournisseur"
+      select_receiver: "Sélectionner le bénéficiaire"
+      hours: "Heures"
+      description: "Description"
+      description_placeholder: "Qu'est-ce qui a été échangé ?"
+      submit: "Créer l'échange"
+      back: "Retour aux échanges"
+    create:
+      success: "Échange créé. En attente de confirmation."
+    confirm:
+      completed: "Échange terminé ! Soldes mis à jour."
+      confirmed: "Échange confirmé."
+      not_authorized: "Vous ne pouvez pas confirmer cet échange."
+    cancel:
+      not_allowed: "Cet échange ne peut pas être annulé."
+      success: "Échange annulé."
+
+  admin:
+    not_authorized: "Vous n'êtes pas autorisé à accéder à cette page."
+    dashboard:
+      show:
+        title: "Tableau de bord administrateur"
+        active_members: "Membres actifs"
+        completed_exchanges: "Échanges terminés"
+        total_hours: "Total des heures échangées"
+        pending_exchanges: "Échanges en attente"
+        manage_members: "Gérer les membres"
+        manage_categories: "Gérer les catégories"
+        view_all_exchanges: "Voir tous les échanges"
+        site_settings: "Paramètres du site"
+    members:
+      index:
+        title: "Membres"
+        name: "Nom"
+        email: "Courriel"
+        role: "Rôle"
+        status: "Statut"
+        joined: "Inscription"
+        active: "Actif"
+        deactivated: "Désactivé"
+        deactivate: "Désactiver"
+        reactivate: "Réactiver"
+        deactivate_confirm: "Désactiver %{name} ? Ses échanges en attente seront annulés."
+      deactivate:
+        success: "%{name} a été désactivé."
+      reactivate:
+        success: "%{name} a été réactivé."
+    categories:
+      index:
+        title: "Catégories"
+        new_category: "Nouvelle catégorie"
+        name: "Nom"
+        position: "Position"
+        edit: "Modifier"
+        delete: "Supprimer"
+        confirm_delete: "Êtes-vous sûr ?"
+        no_categories: "Aucune catégorie. Créez-en une pour commencer."
+      new:
+        title: "Nouvelle catégorie"
+        back: "Retour aux catégories"
+      edit:
+        title: "Modifier la catégorie"
+        back: "Retour aux catégories"
+      form:
+        name: "Nom"
+        position: "Position"
+      create:
+        success: "Catégorie créée."
+      update:
+        success: "Catégorie mise à jour."
+      destroy:
+        success: "Catégorie supprimée."
+        error: "Impossible de supprimer la catégorie : %{errors}"
+    settings:
+      edit:
+        title: "Paramètres du site"
+        site_name: "Nom du site"
+        site_url: "URL du site"
+        seed_balance: "Solde initial pour les nouveaux membres (heures)"
+        seed_balance_help: "Les nouveaux membres recevront ce nombre d'heures à leur inscription."
+        submit: "Enregistrer les paramètres"
+      update:
+        success: "Paramètres mis à jour."
+
+  oauth:
+    success: "Connecté avec %{provider}"
+    failure: "Échec de l'authentification : %{message}"
+    deactivated: "Votre compte a été désactivé."

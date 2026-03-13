@@ -10,7 +10,7 @@ class RegistrationsController < ApplicationController
 
     if @user.save
       start_new_session_for(@user)
-      redirect_to root_path, notice: "Welcome to TrocOS!"
+      redirect_to root_path, notice: t("registrations.create.success")
     else
       render :new, status: :unprocessable_entity
     end
