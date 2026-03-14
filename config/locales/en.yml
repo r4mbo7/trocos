@@ -82,6 +82,8 @@ en:
       new_password: "New password"
       confirm_password: "Confirm new password"
       language: "Language"
+      bio: "Bio"
+      link: "Link"
       submit: "Save changes"
       delete_account: "Delete account"
       delete_warning: "This will deactivate your account. This action cannot be undone."

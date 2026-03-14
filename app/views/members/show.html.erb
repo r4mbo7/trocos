@@ -9,7 +9,7 @@
           <% end %>
           <% if @member.external_profile_url.present? %>
             <p>
-              <%= link_to t("members.show.external_profile"), @member.external_profile_url, target: "_blank", rel: "noopener" %>
+              <%= link_to @member.external_profile_url, @member.external_profile_url, target: "_blank", rel: "noopener" %>
             </p>
           <% end %>
           <p class="is-size-7 has-text-grey mt-4"><%= t("members.show.member_since", date: l(@member.created_at, format: "%B %Y")) %></p>

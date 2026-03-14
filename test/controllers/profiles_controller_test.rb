@@ -51,6 +51,17 @@ class ProfilesControllerTest < ActionDispatch::IntegrationTest
     assert @user.authenticate("password")
   end
 
+  test "update bio and link" do
+    patch profile_path, params: {
+      user: { name: @user.name, email_address: @user.email_address, bio: "Hello world", external_profile_url: "https://example.com" }
+    }
+    assert_redirected_to edit_profile_path
+
+    @user.reload
+    assert_equal "Hello world", @user.bio
+    assert_equal "https://example.com", @user.external_profile_url
+  end
+
   test "update with invalid params" do
     patch profile_path, params: { user: { name: "", email_address: @user.email_address } }
     assert_response :unprocessable_entity

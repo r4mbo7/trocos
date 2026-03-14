@@ -38,6 +38,20 @@
             </div>
           </div>
 
+          <div class="field">
+            <label class="label"><%= t("profiles.edit.bio") %></label>
+            <div class="control">
+              <%= form.text_area :bio, rows: 3, class: "textarea" %>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label"><%= t("profiles.edit.link") %></label>
+            <div class="control">
+              <%= form.url_field :external_profile_url, placeholder: "https://", class: "input" %>
+            </div>
+          </div>
+
           <hr>
           <p class="help mb-3"><%= t("profiles.edit.password_hint") %></p>
 
