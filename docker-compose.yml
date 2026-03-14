@@ -11,5 +11,12 @@ services:
     volumes:
       - trocos_pgdata:/var/lib/postgresql/data
 
+  mailcatcher:
+    image: schickling/mailcatcher
+    container_name: trocos_mailcatcher
+    ports:
+      - "1080:1080"
+      - "1025:1025"
+
 volumes:
   trocos_pgdata:
