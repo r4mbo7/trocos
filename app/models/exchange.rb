@@ -28,19 +28,31 @@ class Exchange < ApplicationRecord
   scope :recent, -> { order(created_at: :desc) }
 
   def confirm_by(user)
-    with_lock do
-      raise "User is not a party to this exchange" unless party?(user)
-      raise "Exchange is not confirmable" unless confirmable?
+    raise "User is not a party to this exchange" unless party?(user)
+    raise "Exchange is not confirmable" unless confirmable?
 
-      attrs = if user.id == provider_id
-        { status: receiver_confirmed? ? :completed : :provider_confirmed, confirmed_by_provider_at: Time.current }
-      else
-        { status: provider_confirmed? ? :completed : :receiver_confirmed, confirmed_by_receiver_at: Time.current }
+    new_status = if user.id == provider_id
+      receiver_confirmed? ? :completed : :provider_confirmed
+    else
+      provider_confirmed? ? :completed : :receiver_confirmed
+    end
+
+    if new_status == :completed
+      receiver_account = DoubleEntry.account(:time_balance, scope: receiver)
+      provider_account = DoubleEntry.account(:time_balance, scope: provider)
+
+      DoubleEntry.lock_accounts(receiver_account, provider_account) do
+        lock!
+        attrs = confirmation_attrs(user, new_status)
+        update!(attrs)
+
+        CompleteExchangeService.call(self)
       end
-      attrs[:completed_at] = Time.current if attrs[:status] == :completed
-      update!(attrs)
-
-      CompleteExchangeService.call(self) if completed?
+    else
+      with_lock do
+        attrs = confirmation_attrs(user, new_status)
+        update!(attrs)
+      end
     end
   end
 
@@ -64,6 +76,16 @@ class Exchange < ApplicationRecord
   end
 
   private
+
+  def confirmation_attrs(user, new_status)
+    attrs = if user.id == provider_id
+      { status: new_status, confirmed_by_provider_at: Time.current }
+    else
+      { status: new_status, confirmed_by_receiver_at: Time.current }
+    end
+    attrs[:completed_at] = Time.current if new_status == :completed
+    attrs
+  end
 
   def party?(user)
     user.id == provider_id || user.id == receiver_id
