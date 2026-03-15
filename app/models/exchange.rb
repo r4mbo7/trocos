@@ -13,6 +13,14 @@ class Exchange < ApplicationRecord
   }
 
   validates :hours, presence: true, numericality: { greater_than: 0 }
+
+  def minutes
+    (hours * 60).round if hours
+  end
+
+  def minutes=(val)
+    self.hours = val.to_f / 60 if val.present?
+  end
   validate :provider_and_receiver_differ
   validate :creator_must_be_participant
 

@@ -67,6 +67,6 @@ class ExchangesController < ApplicationController
   end
 
   def exchange_params
-    params.require(:exchange).permit(:provider_id, :receiver_id, :listing_id, :hours, :description)
+    params.require(:exchange).permit(:provider_id, :receiver_id, :listing_id, :minutes, :description)
   end
 end

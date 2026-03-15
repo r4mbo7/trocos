@@ -23,7 +23,7 @@ class ExchangesControllerTest < ActionDispatch::IntegrationTest
         exchange: {
           provider_id: @alice.id,
           receiver_id: @bob.id,
-          hours: 2.0,
+          minutes: 120,
           description: "Rails help"
         }
       }
@@ -39,7 +39,7 @@ class ExchangesControllerTest < ActionDispatch::IntegrationTest
         exchange: {
           provider_id: @alice.id,
           receiver_id: @alice.id,
-          hours: 1.0,
+          minutes: 60,
           description: "Self exchange"
         }
       }

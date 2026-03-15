@@ -38,9 +38,9 @@
           </div>
 
           <div class="field">
-            <label class="label"><%= t("exchanges.new.hours") %></label>
+            <label class="label"><%= t("exchanges.new.minutes") %></label>
             <div class="control">
-              <%= form.number_field :hours, class: "input", step: 0.5, min: 0.5, required: true %>
+              <%= form.number_field :minutes, class: "input", step: 1, min: 1, required: true %>
             </div>
           </div>
 

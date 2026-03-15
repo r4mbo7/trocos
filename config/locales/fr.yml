@@ -245,7 +245,7 @@ fr:
       me_suffix: "(moi)"
       select_provider: "Sélectionner le fournisseur"
       select_receiver: "Sélectionner le bénéficiaire"
-      hours: "Heures"
+      minutes: "Minutes"
       description: "Description"
       description_placeholder: "Qu'est-ce qui a été échangé ?"
       submit: "Créer l'échange"

@@ -190,7 +190,7 @@ en:
       me_suffix: "(me)"
       select_provider: "Select provider"
       select_receiver: "Select receiver"
-      hours: "Hours"
+      minutes: "Minutes"
       description: "Description"
       description_placeholder: "What was exchanged?"
       submit: "Create exchange"
