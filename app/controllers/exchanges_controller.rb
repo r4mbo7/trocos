@@ -36,6 +36,8 @@ class ExchangesController < ApplicationController
     if @exchange.needs_confirmation_from?(current_user)
       @exchange.confirm_by(current_user)
       if @exchange.completed?
+        ExchangeMailer.completed(@exchange, @exchange.provider).deliver_later
+        ExchangeMailer.completed(@exchange, @exchange.receiver).deliver_later
         redirect_to exchanges_path, notice: t("exchanges.confirm.completed")
       else
         redirect_to exchanges_path, notice: t("exchanges.confirm.confirmed")

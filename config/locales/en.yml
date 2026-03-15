@@ -272,6 +272,32 @@ en:
       update:
         success: "Settings updated."
 
+  passwords_mailer:
+    reset:
+      subject: "Reset your password"
+      body: "You can reset your password on %{link}."
+      link_text: "this password reset page"
+      expires_in: "This link will expire in %{duration}."
+
+  exchange_mailer:
+    pending_confirmation:
+      subject: "Exchange pending your confirmation"
+      greeting: "Hi %{name},"
+      intro: "%{name} has recorded a time exchange that needs your confirmation:"
+      provider: "Provider:"
+      receiver: "Receiver:"
+      time: "Time:"
+      description: "Description:"
+      action: "Please sign in to confirm or cancel this exchange."
+    completed:
+      subject: "Exchange completed"
+      greeting: "Hi %{name},"
+      intro: "An exchange has been completed:"
+      provider: "Provider:"
+      receiver: "Receiver:"
+      time: "Time:"
+      balances_updated: "Balances have been updated."
+
   oauth:
     success: "Signed in with %{provider}"
     failure: "Authentication failed: %{message}"

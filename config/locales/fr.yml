@@ -327,6 +327,32 @@ fr:
       update:
         success: "Paramètres mis à jour."
 
+  passwords_mailer:
+    reset:
+      subject: "Réinitialiser votre mot de passe"
+      body: "Vous pouvez réinitialiser votre mot de passe sur %{link}."
+      link_text: "cette page de réinitialisation"
+      expires_in: "Ce lien expirera dans %{duration}."
+
+  exchange_mailer:
+    pending_confirmation:
+      subject: "Échange en attente de votre confirmation"
+      greeting: "Bonjour %{name},"
+      intro: "%{name} a enregistré un échange de temps qui nécessite votre confirmation :"
+      provider: "Fournisseur :"
+      receiver: "Bénéficiaire :"
+      time: "Temps :"
+      description: "Description :"
+      action: "Veuillez vous connecter pour confirmer ou annuler cet échange."
+    completed:
+      subject: "Échange terminé"
+      greeting: "Bonjour %{name},"
+      intro: "Un échange a été terminé :"
+      provider: "Fournisseur :"
+      receiver: "Bénéficiaire :"
+      time: "Temps :"
+      balances_updated: "Les soldes ont été mis à jour."
+
   oauth:
     success: "Connecté avec %{provider}"
     failure: "Échec de l'authentification : %{message}"

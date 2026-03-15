@@ -1,14 +1,14 @@
-<p>Hi <%= @recipient.name %>,</p>
+<p><%= t(".greeting", name: @recipient.name) %></p>
 
-<p><%= @counterparty.name %> has recorded a time exchange that needs your confirmation:</p>
+<p><%= t(".intro", name: @counterparty.name) %></p>
 
 <ul>
-  <li><strong>Provider:</strong> <%= @exchange.provider.name %></li>
-  <li><strong>Receiver:</strong> <%= @exchange.receiver.name %></li>
-  <li><strong>Hours:</strong> <%= @exchange.hours %></li>
+  <li><strong><%= t(".provider") %></strong> <%= @exchange.provider.name %></li>
+  <li><strong><%= t(".receiver") %></strong> <%= @exchange.receiver.name %></li>
+  <li><strong><%= t(".time") %></strong> <%= format_hours(@exchange.hours) %></li>
   <% if @exchange.description.present? %>
-    <li><strong>Description:</strong> <%= @exchange.description %></li>
+    <li><strong><%= t(".description") %></strong> <%= @exchange.description %></li>
   <% end %>
 </ul>
 
-<p>Please sign in to confirm or cancel this exchange.</p>
+<p><%= t(".action") %></p>

@@ -1,11 +1,11 @@
-<p>Hi <%= @recipient.name %>,</p>
+<p><%= t(".greeting", name: @recipient.name) %></p>
 
-<p>An exchange has been completed:</p>
+<p><%= t(".intro") %></p>
 
 <ul>
-  <li><strong>Provider:</strong> <%= @exchange.provider.name %></li>
-  <li><strong>Receiver:</strong> <%= @exchange.receiver.name %></li>
-  <li><strong>Hours:</strong> <%= @exchange.hours %></li>
+  <li><strong><%= t(".provider") %></strong> <%= @exchange.provider.name %></li>
+  <li><strong><%= t(".receiver") %></strong> <%= @exchange.receiver.name %></li>
+  <li><strong><%= t(".time") %></strong> <%= format_hours(@exchange.hours) %></li>
 </ul>
 
-<p>Balances have been updated.</p>
+<p><%= t(".balances_updated") %></p>
