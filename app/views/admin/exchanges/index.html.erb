@@ -8,7 +8,7 @@
           <tr>
             <th><%= t("exchanges.index.provider") %></th>
             <th><%= t("exchanges.index.receiver") %></th>
-            <th><%= t("exchanges.index.hours") %></th>
+            <th><%= t("exchanges.index.time") %></th>
             <th><%= t("exchanges.index.status") %></th>
             <th><%= t("admin.members.index.joined") %></th>
           </tr>
@@ -18,7 +18,7 @@
             <tr>
               <td><%= exchange.provider.name %></td>
               <td><%= exchange.receiver.name %></td>
-              <td><%= exchange.hours %></td>
+              <td><%= format_hours(exchange.hours) %></td>
               <td>
                 <% case exchange.status %>
                 <% when "completed" %>

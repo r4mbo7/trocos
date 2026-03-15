@@ -169,7 +169,7 @@ en:
       new_exchange: "New exchange"
       provider: "Provider"
       receiver: "Receiver"
-      hours: "Hours"
+      time: "Time"
       description: "Description"
       status: "Status"
       confirm: "Confirm"

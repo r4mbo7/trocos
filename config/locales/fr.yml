@@ -224,7 +224,7 @@ fr:
       new_exchange: "Nouvel échange"
       provider: "Fournisseur"
       receiver: "Bénéficiaire"
-      hours: "Heures"
+      time: "Temps"
       description: "Description"
       status: "Statut"
       confirm: "Confirmer"
