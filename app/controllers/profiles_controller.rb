@@ -26,7 +26,7 @@ class ProfilesController < ApplicationController
   end
 
   def profile_params
-    permitted = params.require(:user).permit(:name, :email_address, :password, :password_confirmation, :locale, :bio, :external_profile_url)
+    permitted = params.require(:user).permit(:name, :email_address, :password, :password_confirmation, :locale, :bio, :external_profile_url, :theme)
     permitted.delete(:password) if permitted[:password].blank?
     permitted.delete(:password_confirmation) if permitted[:password].blank?
     permitted

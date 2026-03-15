@@ -82,6 +82,11 @@ en:
       new_password: "New password"
       confirm_password: "Confirm new password"
       language: "Language"
+      theme: "Theme"
+      themes:
+        system: "System"
+        light: "Light"
+        dark: "Dark"
       bio: "Bio"
       link: "Link"
       submit: "Save changes"

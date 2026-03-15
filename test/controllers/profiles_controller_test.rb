@@ -62,6 +62,16 @@ class ProfilesControllerTest < ActionDispatch::IntegrationTest
     assert_equal "https://example.com", @user.external_profile_url
   end
 
+  test "update theme" do
+    patch profile_path, params: {
+      user: { name: @user.name, email_address: @user.email_address, theme: "dark" }
+    }
+    assert_redirected_to edit_profile_path
+
+    @user.reload
+    assert_equal "dark", @user.theme
+  end
+
   test "update with invalid params" do
     patch profile_path, params: { user: { name: "", email_address: @user.email_address } }
     assert_response :unprocessable_entity

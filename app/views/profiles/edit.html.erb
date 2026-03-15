@@ -4,7 +4,7 @@
       <div class="column is-5">
         <h1 class="title"><%= t("profiles.edit.title") %></h1>
 
-        <%= form_with model: @user, url: profile_path, method: :patch, class: "box" do |form| %>
+        <%= form_with model: @user, url: profile_path, method: :patch, class: "box", data: { turbo: false } do |form| %>
           <% if @user.errors.any? %>
             <div class="notification is-danger is-light">
               <ul>
@@ -34,6 +34,19 @@
             <div class="control">
               <div class="select is-fullwidth">
                 <%= form.select :locale, I18n.available_locales.map { |l| [t("languages.#{l}"), l] }, {}, class: "input" %>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label"><%= t("profiles.edit.theme") %></label>
+            <div class="control">
+              <div class="select is-fullwidth">
+                <%= form.select :theme, [
+                  [t("profiles.edit.themes.system"), "system"],
+                  [t("profiles.edit.themes.light"), "light"],
+                  [t("profiles.edit.themes.dark"), "dark"]
+                ], {}, class: "input" %>
               </div>
             </div>
           </div>
