@@ -9,6 +9,7 @@ class RegistrationsController < ApplicationController
     @user = User.new(registration_params)
 
     if @user.save
+      SeedTimeBalance.call(@user)
       start_new_session_for(@user)
       redirect_to root_path, notice: t("registrations.create.success")
     else

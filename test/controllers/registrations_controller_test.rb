@@ -1,6 +1,12 @@
 require "test_helper"
 
 class RegistrationsControllerTest < ActionDispatch::IntegrationTest
+  self.use_transactional_tests = false
+
+  teardown do
+    User.where(email_address: "new@example.com").destroy_all
+  end
+
   test "new" do
     get new_registration_path
     assert_response :success
