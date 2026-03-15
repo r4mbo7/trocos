@@ -22,11 +22,11 @@
               <td>
                 <% case exchange.status %>
                 <% when "completed" %>
-                  <span class="tag is-success"><%= t("exchanges.index.completed") %></span>
+                  <span class="tag is-success"><%= t("exchanges.statuses.completed") %></span>
                 <% when "cancelled" %>
-                  <span class="tag is-danger is-light"><%= t("exchanges.index.cancelled") %></span>
+                  <span class="tag is-danger is-light"><%= t("exchanges.statuses.cancelled") %></span>
                 <% else %>
-                  <span class="tag is-warning"><%= exchange.status.humanize %></span>
+                  <span class="tag is-warning"><%= t("exchanges.statuses.#{exchange.status}") %></span>
                 <% end %>
               </td>
               <td><%= exchange.created_at.strftime("%Y-%m-%d %H:%M") %></td>
