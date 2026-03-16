@@ -70,6 +70,7 @@ fr:
       sign_in: "Connexion"
     footer:
       tagline: "Banque de temps communautaire"
+      manifesto: "Notre manifeste"
 
   dashboard:
     show:
@@ -352,6 +353,28 @@ fr:
       receiver: "Bénéficiaire :"
       time: "Temps :"
       balances_updated: "Les soldes ont été mis à jour."
+
+  manifesto:
+    title: "Le Manifeste TrocOS"
+    version: "v1.0"
+    quote: "Le talent est partout, le budget est ailleurs."
+    intro: "Dans chaque couveuse, chaque incubateur et chaque communauté d'entrepreneurs, il y a autant de talents que de besoins. Pourtant, trop de projets ralentissent ou meurent, non pas par manque d'idées, mais par isolement et manque de ressources financières."
+    purpose: "Nous croyons qu'une communauté n'est pas un simple annuaire de contacts. C'est un moteur économique qui s'ignore. L'objectif de <strong>TrocOS</strong> est de déverrouiller cette valeur cachée."
+    time:
+      heading: "1. Le temps est la monnaie de l'action"
+      body: "À l'ère de l'Intelligence Artificielle, une heure de concentration d'un expert (qu'il soit développeur, marketeur, ou designer) génère infiniment plus de valeur qu'hier. TrocOS fait de ce temps une monnaie d'échange universelle, équitable et transparente."
+    no_small_exchange:
+      heading: "2. Il n'y a pas de petit échange"
+      body: "L'entraide ne doit pas être une charge mentale. Sur TrocOS, l'échange s'adapte à la réalité des entrepreneurs. De la micro-tâche (une session de debug de 15 minutes, un audit rapide de landing page) jusqu'au grand chantier (le co-développement d'un MVP), chaque contribution compte. Chaque projet cherche son bienfaiteur, et chaque entrepreneur a une compétence à offrir."
+    reciprocity:
+      heading: "3. La réciprocité asynchrone"
+      body: "Vous n'avez pas besoin d'aider la personne qui vous a aidé. En donnant une heure de votre temps à un projet A, vous gagnez un crédit-temps que vous pourrez demander à un projet B. C'est la communauté dans son ensemble qui s'équilibre."
+    community:
+      heading: "4. Un outil par et pour les communautés (Document Vivant)"
+      body: "Ce manifeste est une première itération (v1.0). TrocOS est un système d'exploitation social open-source, pensé pour évoluer. Chaque couveuse, chaque réseau qui déploiera TrocOS aura ses propres règles, ses propres usages et sa propre culture. Notre code s'adaptera à vous, et non l'inverse."
+    closing: "Ne laissez plus vos compétences dormir. Échangez votre temps, construisez ensemble."
+    cta_join: "Rejoindre la communauté"
+    cta_listings: "Parcourir les annonces"
 
   oauth:
     success: "Connecté avec %{provider}"

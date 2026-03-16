@@ -1,0 +1,40 @@
+<section class="section">
+  <div class="container">
+    <div class="content" style="max-width: 720px; margin: 0 auto;">
+      <h1 class="title is-2 has-text-centered"><%= t("manifesto.title") %></h1>
+
+      <blockquote>
+        <p><strong><%= t("manifesto.quote") %></strong></p>
+      </blockquote>
+
+      <p><%= t("manifesto.intro") %></p>
+      <p><%= raw t("manifesto.purpose") %></p>
+
+      <hr>
+
+      <h3 class="title is-5"><%= t("manifesto.time.heading") %></h3>
+      <p><%= t("manifesto.time.body") %></p>
+
+      <h3 class="title is-5"><%= t("manifesto.no_small_exchange.heading") %></h3>
+      <p><%= t("manifesto.no_small_exchange.body") %></p>
+
+      <h3 class="title is-5"><%= t("manifesto.reciprocity.heading") %></h3>
+      <p><%= t("manifesto.reciprocity.body") %></p>
+
+      <h3 class="title is-5"><%= t("manifesto.community.heading") %></h3>
+      <p><%= t("manifesto.community.body") %></p>
+
+      <hr>
+
+      <p class="has-text-centered"><strong><%= t("manifesto.closing") %></strong></p>
+
+      <div class="has-text-centered mt-5">
+        <% if authenticated? %>
+          <%= link_to t("manifesto.cta_listings"), listings_path, class: "button is-primary is-medium" %>
+        <% else %>
+          <%= link_to t("manifesto.cta_join"), new_registration_path, class: "button is-primary is-medium" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>
