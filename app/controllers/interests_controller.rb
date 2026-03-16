@@ -53,6 +53,6 @@ class InterestsController < ApplicationController
   end
 
   def interest_params
-    params.require(:interest).permit(:message)
+    params.fetch(:interest, {}).permit(:message)
   end
 end
