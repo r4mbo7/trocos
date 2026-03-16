@@ -181,6 +181,9 @@ fr:
       delete: "Supprimer"
       confirm_delete: "Êtes-vous sûr ?"
       interests: "Intérêts"
+      interested_users: "Utilisateurs intéressés"
+      dismiss_interest: "Rejeter"
+      dismiss_confirm: "Rejeter cet intérêt ?"
       no_listings: "Vous n'avez pas encore d'annonces."
       create_one: "Créer une annonce"
     new:
@@ -282,7 +285,7 @@ fr:
     withdraw:
       success: "Intérêt retiré."
     dismiss:
-      success: "Intérêt écarté."
+      success: "Intérêt rejeté."
     dashboard:
       title: "Mes intérêts"
       listing: "Annonce"

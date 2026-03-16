@@ -39,7 +39,9 @@
               <td>
                 <% count = @interest_counts[listing.id] || 0 %>
                 <% if count > 0 %>
-                  <span class="tag is-primary is-light"><%= count %></span>
+                  <a href="#interests-<%= listing.id %>" onclick="document.getElementById('interests-<%= listing.id %>').toggleAttribute('hidden'); return false;">
+                    <span class="tag is-primary is-light"><%= count %></span>
+                  </a>
                 <% else %>
                   <span class="has-text-grey">0</span>
                 <% end %>
@@ -50,6 +52,32 @@
                 <%= button_to t("listings.my_listings.delete"), listing_path(listing), method: :delete, class: "button is-small is-danger is-outlined", form: { data: { turbo_confirm: t("listings.my_listings.confirm_delete") } } %>
               </td>
             </tr>
+            <% active_interests = listing.interests.select(&:active?) %>
+            <% if active_interests.any? %>
+              <tr id="interests-<%= listing.id %>" hidden>
+                <td colspan="6">
+                  <div class="box ml-4">
+                    <p class="has-text-weight-bold mb-2"><%= t("listings.my_listings.interested_users") %></p>
+                    <% active_interests.each do |interest| %>
+                      <div class="level is-mobile mb-2">
+                        <div class="level-left">
+                          <div>
+                            <strong><%= link_to interest.user.name, member_path(interest.user) %></strong>
+                            <span class="has-text-grey is-size-7 ml-2"><%= l interest.created_at, format: :short %></span>
+                            <% if interest.message.present? %>
+                              <p class="is-size-7 mt-1"><%= interest.message %></p>
+                            <% end %>
+                          </div>
+                        </div>
+                        <div class="level-right">
+                          <%= button_to t("listings.my_listings.dismiss_interest"), dismiss_interest_path(interest), method: :patch, class: "button is-small is-light", form: { data: { turbo_confirm: t("listings.my_listings.dismiss_confirm") } } %>
+                        </div>
+                      </div>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
           <% end %>
         </tbody>
       </table>

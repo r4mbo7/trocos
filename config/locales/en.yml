@@ -126,6 +126,9 @@ en:
       delete: "Delete"
       confirm_delete: "Are you sure?"
       interests: "Interests"
+      interested_users: "Interested users"
+      dismiss_interest: "Dismiss"
+      dismiss_confirm: "Dismiss this interest?"
       no_listings: "You have no listings yet."
       create_one: "Create one"
     new:

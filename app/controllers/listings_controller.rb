@@ -14,7 +14,7 @@ class ListingsController < ApplicationController
   end
 
   def my_listings
-    @listings = Current.session.user.listings.includes(:category).recent
+    @listings = Current.session.user.listings.includes(:category, interests: :user).recent
     @interest_counts = Interest.active.where(listing_id: @listings.select(:id)).group(:listing_id).count
   end
 
