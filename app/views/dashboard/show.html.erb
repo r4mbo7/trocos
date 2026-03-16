@@ -15,6 +15,12 @@
           <p class="title"><%= @pending_exchanges.size %></p>
         </div>
       </div>
+      <div class="column is-4">
+        <div class="box has-text-centered">
+          <p class="heading"><%= t("interests.dashboard.title") %></p>
+          <p class="title"><%= @interests.size %></p>
+        </div>
+      </div>
     </div>
 
     <% pending_confirmations = @pending_exchanges.select { |e| e.needs_confirmation_from?(Current.session.user) } %>
@@ -23,6 +29,34 @@
         <strong><%= t("dashboard.show.awaiting_confirmation", count: pending_confirmations.size) %></strong>
         <%= link_to t("dashboard.show.view_exchanges"), exchanges_path %>
       </div>
+    <% end %>
+
+    <% if @interests.any? %>
+      <h2 class="subtitle mt-5"><%= t("interests.dashboard.title") %></h2>
+      <table class="table is-fullwidth is-striped">
+        <thead>
+          <tr>
+            <th><%= t("interests.dashboard.listing") %></th>
+            <th><%= t("interests.dashboard.author") %></th>
+            <th><%= t("interests.dashboard.date") %></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @interests.each do |interest| %>
+            <tr>
+              <td><%= interest.listing.title %></td>
+              <td><%= link_to interest.listing.user.name, member_path(interest.listing.user) %></td>
+              <td><%= l interest.created_at, format: :short %></td>
+              <td class="has-text-right">
+                <%= button_to t("interests.dashboard.withdraw"), withdraw_interest_path(interest), method: :patch, class: "button is-small is-warning is-outlined", form: { data: { turbo_confirm: t("interests.dashboard.withdraw_confirm") } } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="has-text-grey mt-5"><%= t("interests.dashboard.no_interests") %></p>
     <% end %>
   </div>
 </section>

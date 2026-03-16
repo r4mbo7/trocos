@@ -110,6 +110,8 @@ en:
       all_categories: "All categories"
       no_listings: "No listings found."
       ago: "%{time} ago"
+      interested: "I'm interested"
+      already_interested: "Already interested"
     my_listings:
       title: "My Listings"
       new_listing: "New listing"
@@ -123,6 +125,7 @@ en:
       edit: "Edit"
       delete: "Delete"
       confirm_delete: "Are you sure?"
+      interests: "Interests"
       no_listings: "You have no listings yet."
       create_one: "Create one"
     new:
@@ -205,6 +208,34 @@ en:
     cancel:
       not_allowed: "This exchange cannot be cancelled."
       success: "Exchange cancelled."
+
+  interests:
+    new:
+      title: "Express Interest"
+      by: "by"
+      send_message: "Send a message"
+      send_message_hint: "Write a message to the author. Your email will be shared so they can reply."
+      message: "Message"
+      send: "Send message"
+      ask_to_be_contacted: "Ask to be contacted"
+      ask_to_be_contacted_hint: "No message needed. The author will receive your contact info."
+      ask_to_be_contacted_button: "Ask to be contacted"
+      back: "Back to listings"
+    create:
+      success: "Your interest has been sent!"
+      already_interested: "You have already expressed interest in this listing."
+    withdraw:
+      success: "Interest withdrawn."
+    dismiss:
+      success: "Interest dismissed."
+    dashboard:
+      title: "My Interests"
+      listing: "Listing"
+      author: "Author"
+      date: "Date"
+      withdraw: "Withdraw"
+      withdraw_confirm: "Withdraw your interest?"
+      no_interests: "You haven't expressed interest in any announces yet."
 
   admin:
     not_authorized: "You are not authorized to access this page."
@@ -298,6 +329,15 @@ en:
       receiver: "Receiver:"
       time: "Time:"
       balances_updated: "Balances have been updated."
+
+  interest_mailer:
+    new_interest:
+      subject: "Someone is interested in your listing: %{title}"
+      greeting: "Hi %{name},"
+      intro_with_message: "%{name} sent you a message about your listing \"%{title}\":"
+      intro_without_message: "%{name} is interested in your listing \"%{title}\" and would like you to contact them."
+      contact: "Contact info:"
+      action: "Sign in to view your listings and manage interests."
 
   manifesto:
     title: "The TrocOS Manifesto"

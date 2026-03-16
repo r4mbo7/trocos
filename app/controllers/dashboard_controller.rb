@@ -5,5 +5,6 @@ class DashboardController < ApplicationController
       .where.not(status: :cancelled)
       .includes(:provider, :receiver)
       .recent
+    @interests = Current.session.user.interests.active.includes(listing: :user).order(created_at: :desc)
   end
 end

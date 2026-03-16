@@ -1,0 +1,5 @@
+bob_interested_in_alice_offer:
+  user: two
+  listing: alice_offer
+  message: "I'd love to learn more about Rails!"
+  status: 0

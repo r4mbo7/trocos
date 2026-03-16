@@ -3,6 +3,7 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :identities, dependent: :destroy
   has_many :listings, dependent: :destroy
+  has_many :interests, dependent: :destroy
   has_many :provided_exchanges, class_name: "Exchange", foreign_key: :provider_id
   has_many :received_exchanges, class_name: "Exchange", foreign_key: :receiver_id
 

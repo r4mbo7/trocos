@@ -1,0 +1,60 @@
+<section class="section">
+  <div class="container">
+    <h1 class="title"><%= t("interests.new.title") %></h1>
+
+    <div class="box mb-5">
+      <div class="media">
+        <div class="media-content">
+          <p class="title is-4"><%= @listing.title %></p>
+          <p class="subtitle is-6">
+            <span class="tag <%= @listing.offer? ? 'is-success' : 'is-info' %> mr-2">
+              <%= t("listings.kinds.#{@listing.kind}") %>
+            </span>
+            <span class="tag is-light mr-2"><%= @listing.category.name %></span>
+            <%= t("interests.new.by") %>
+            <%= link_to @listing.user.name, member_path(@listing.user) %>
+            &middot;
+            <time class="has-text-grey"><%= t("listings.index.ago", time: time_ago_in_words(@listing.created_at)) %></time>
+          </p>
+        </div>
+      </div>
+      <% if @listing.description.present? %>
+        <div class="content">
+          <p><%= @listing.description %></p>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="columns">
+      <div class="column is-6">
+        <div class="box">
+          <h2 class="subtitle"><%= t("interests.new.send_message") %></h2>
+          <p class="has-text-grey mb-3"><%= t("interests.new.send_message_hint") %></p>
+          <%= form_with model: [@listing, @interest] do |f| %>
+            <div class="field">
+              <%= f.label :message, t("interests.new.message"), class: "label" %>
+              <div class="control">
+                <%= f.text_area :message, class: "textarea", rows: 4, maxlength: 2000 %>
+              </div>
+            </div>
+            <div class="field">
+              <%= f.submit t("interests.new.send"), class: "button is-primary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="column is-6">
+        <div class="box">
+          <h2 class="subtitle"><%= t("interests.new.ask_to_be_contacted") %></h2>
+          <p class="has-text-grey mb-3"><%= t("interests.new.ask_to_be_contacted_hint") %></p>
+          <%= form_with model: [@listing, @interest] do |f| %>
+            <%= f.submit t("interests.new.ask_to_be_contacted_button"), class: "button is-info" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <p><%= link_to t("interests.new.back"), listings_path %></p>
+  </div>
+</section>

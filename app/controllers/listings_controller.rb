@@ -10,10 +10,12 @@ class ListingsController < ApplicationController
     listings = listings.where(category_id: params[:category_id]) if params[:category_id].present?
     @pagy, @listings = pagy(:offset, listings)
     @categories = Category.ordered
+    @user_interest_listing_ids = Current.session&.user&.interests&.active&.pluck(:listing_id) || []
   end
 
   def my_listings
     @listings = Current.session.user.listings.includes(:category).recent
+    @interest_counts = Interest.active.where(listing_id: @listings.select(:id)).group(:listing_id).count
   end
 
   def new

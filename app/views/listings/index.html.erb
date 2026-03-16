@@ -57,6 +57,15 @@
                   <time class="is-size-7 has-text-grey"><%= t("listings.index.ago", time: time_ago_in_words(listing.created_at)) %></time>
                 </div>
               </div>
+              <% if Current.session&.user && listing.user_id != Current.session.user.id %>
+                <footer class="card-footer">
+                  <% if @user_interest_listing_ids.include?(listing.id) %>
+                    <span class="card-footer-item has-text-grey"><%= t("listings.index.already_interested") %></span>
+                  <% else %>
+                    <%= link_to t("listings.index.interested"), new_listing_interest_path(listing), class: "card-footer-item" %>
+                  <% end %>
+                </footer>
+              <% end %>
             </div>
           </div>
         <% end %>

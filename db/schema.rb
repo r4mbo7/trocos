@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_15_104144) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_16_212025) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -100,6 +100,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_15_104144) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "interests", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "listing_id", null: false
+    t.text "message"
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["listing_id"], name: "index_interests_on_listing_id"
+    t.index ["user_id", "listing_id"], name: "index_interests_on_user_id_and_listing_id", unique: true
+    t.index ["user_id"], name: "index_interests_on_user_id"
+  end
+
   create_table "listings", force: :cascade do |t|
     t.boolean "active", default: true, null: false
     t.bigint "category_id", null: false
@@ -142,6 +154,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_15_104144) do
   add_foreign_key "exchanges", "users", column: "provider_id"
   add_foreign_key "exchanges", "users", column: "receiver_id"
   add_foreign_key "identities", "users"
+  add_foreign_key "interests", "listings"
+  add_foreign_key "interests", "users"
   add_foreign_key "listings", "categories"
   add_foreign_key "listings", "users"
   add_foreign_key "sessions", "users"

@@ -165,6 +165,8 @@ fr:
       all_categories: "Toutes les catégories"
       no_listings: "Aucune annonce trouvée."
       ago: "il y a %{time}"
+      interested: "Je suis intéressé"
+      already_interested: "Déjà intéressé"
     my_listings:
       title: "Mes annonces"
       new_listing: "Nouvelle annonce"
@@ -178,6 +180,7 @@ fr:
       edit: "Modifier"
       delete: "Supprimer"
       confirm_delete: "Êtes-vous sûr ?"
+      interests: "Intérêts"
       no_listings: "Vous n'avez pas encore d'annonces."
       create_one: "Créer une annonce"
     new:
@@ -260,6 +263,34 @@ fr:
     cancel:
       not_allowed: "Cet échange ne peut pas être annulé."
       success: "Échange annulé."
+
+  interests:
+    new:
+      title: "Exprimer son intérêt"
+      by: "par"
+      send_message: "Envoyer un message"
+      send_message_hint: "Écrivez un message à l'auteur. Votre courriel sera partagé pour qu'il puisse vous répondre."
+      message: "Message"
+      send: "Envoyer le message"
+      ask_to_be_contacted: "Demander à être contacté"
+      ask_to_be_contacted_hint: "Pas de message nécessaire. L'auteur recevra vos coordonnées."
+      ask_to_be_contacted_button: "Demander à être contacté"
+      back: "Retour aux annonces"
+    create:
+      success: "Votre intérêt a été envoyé !"
+      already_interested: "Vous avez déjà exprimé votre intérêt pour cette annonce."
+    withdraw:
+      success: "Intérêt retiré."
+    dismiss:
+      success: "Intérêt écarté."
+    dashboard:
+      title: "Mes intérêts"
+      listing: "Annonce"
+      author: "Auteur"
+      date: "Date"
+      withdraw: "Retirer"
+      withdraw_confirm: "Retirer votre intérêt ?"
+      no_interests: "Vous n'avez exprimé d'intérêt pour aucune annonce."
 
   admin:
     not_authorized: "Vous n'êtes pas autorisé à accéder à cette page."
@@ -353,6 +384,15 @@ fr:
       receiver: "Bénéficiaire :"
       time: "Temps :"
       balances_updated: "Les soldes ont été mis à jour."
+
+  interest_mailer:
+    new_interest:
+      subject: "Quelqu'un est intéressé par votre annonce : %{title}"
+      greeting: "Bonjour %{name},"
+      intro_with_message: "%{name} vous a envoyé un message à propos de votre annonce \"%{title}\" :"
+      intro_without_message: "%{name} est intéressé par votre annonce \"%{title}\" et souhaite que vous le contactiez."
+      contact: "Coordonnées :"
+      action: "Connectez-vous pour voir vos annonces et gérer les intérêts."
 
   manifesto:
     title: "Le Manifeste TrocOS"

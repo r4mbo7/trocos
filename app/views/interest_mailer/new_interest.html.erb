@@ -1,0 +1,16 @@
+<p><%= t(".greeting", name: @recipient.name) %></p>
+
+<% if @interest.message.present? %>
+  <p><%= t(".intro_with_message", name: @interested_user.name, title: @listing.title) %></p>
+  <blockquote><%= @interest.message %></blockquote>
+<% else %>
+  <p><%= t(".intro_without_message", name: @interested_user.name, title: @listing.title) %></p>
+<% end %>
+
+<p>
+  <strong><%= t(".contact") %></strong>
+  <%= @interested_user.name %> &mdash;
+  <%= mail_to @interested_user.email_address %>
+</p>
+
+<p><%= t(".action") %></p>

@@ -2,6 +2,8 @@ class Listing < ApplicationRecord
   belongs_to :user
   belongs_to :category
 
+  has_many :interests, dependent: :destroy
+
   enum :kind, { offer: 0, request: 1 }
 
   validates :title, presence: true, length: { maximum: 100 }

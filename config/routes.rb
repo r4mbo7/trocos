@@ -9,6 +9,12 @@ Rails.application.routes.draw do
   get "auth/failure", to: "oauth_callbacks#failure"
   resources :listings, except: :show do
     patch :toggle, on: :member
+    resources :interests, only: [ :new, :create ]
+  end
+
+  resources :interests, only: [] do
+    patch :withdraw, on: :member
+    patch :dismiss, on: :member
   end
   get "my-listings", to: "listings#my_listings", as: :my_listings
 
