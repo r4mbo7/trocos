@@ -1,6 +1,5 @@
 alice_offer:
   user: one
-  category: development
   kind: 0
   title: Rails Development
   description: I can help with Rails applications
@@ -8,7 +7,6 @@ alice_offer:
 
 bob_request:
   user: two
-  category: design
   kind: 1
   title: Logo Design Needed
   description: Looking for someone to design a logo

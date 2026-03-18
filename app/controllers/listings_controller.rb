@@ -5,16 +5,16 @@ class ListingsController < ApplicationController
   before_action :authorize_listing!, only: [ :edit, :update, :destroy, :toggle ]
 
   def index
-    listings = Listing.active.includes(:user, :category).recent
+    listings = Listing.active.includes(:user, :categories).recent
     listings = listings.where(kind: params[:kind]) if params[:kind].present?
-    listings = listings.where(category_id: params[:category_id]) if params[:category_id].present?
+    listings = listings.joins(:categories).where(categories: { id: params[:category_id] }) if params[:category_id].present?
     @pagy, @listings = pagy(:offset, listings)
     @categories = Category.ordered
     @user_interest_listing_ids = Current.session&.user&.interests&.active&.pluck(:listing_id) || []
   end
 
   def my_listings
-    @listings = Current.session.user.listings.includes(:category, interests: :user).recent
+    @listings = Current.session.user.listings.includes(:categories, interests: :user).recent
     @interest_counts = Interest.active.where(listing_id: @listings.select(:id)).group(:listing_id).count
   end
 
@@ -69,6 +69,6 @@ class ListingsController < ApplicationController
   end
 
   def listing_params
-    params.require(:listing).permit(:title, :description, :kind, :category_id)
+    params.require(:listing).permit(:title, :description, :kind, category_ids: [])
   end
 end

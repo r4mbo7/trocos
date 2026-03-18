@@ -25,9 +25,9 @@
 
     <% if @categories.any? %>
       <div class="tags mb-4">
-        <%= link_to t("listings.index.all_categories"), listings_path(kind: params[:kind]), class: "tag #{params[:category_id].blank? ? 'is-primary' : 'is-light'}" %>
+        <%= link_to t("listings.index.all_categories"), listings_path(kind: params[:kind]), class: "tag #{params[:category_id].blank? ? 'is-primary' : ''}" %>
         <% @categories.each do |category| %>
-          <%= link_to category.name, listings_path(kind: params[:kind], category_id: category.id), class: "tag #{params[:category_id].to_s == category.id.to_s ? 'is-primary' : 'is-light'}" %>
+          <%= link_to category.name, listings_path(kind: params[:kind], category_id: category.id), class: "tag #{params[:category_id].to_s == category.id.to_s ? 'is-primary' : ''}" %>
         <% end %>
       </div>
     <% end %>
@@ -52,7 +52,9 @@
                     <span class="tag <%= listing.offer? ? 'is-success' : 'is-info' %>">
                       <%= t("listings.kinds.#{listing.kind}") %>
                     </span>
-                    <span class="tag is-light"><%= listing.category.name %></span>
+                    <% listing.categories.each do |category| %>
+                      <span class="tag"><%= category.name %></span>
+                    <% end %>
                   </div>
                   <time class="is-size-7 has-text-grey"><%= t("listings.index.ago", time: time_ago_in_words(listing.created_at)) %></time>
                 </div>

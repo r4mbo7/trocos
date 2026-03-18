@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_18_060342) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_18_062018) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -19,6 +19,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_18_060342) do
     t.string "name", null: false
     t.integer "position", default: 0
     t.datetime "updated_at", null: false
+  end
+
+  create_table "categories_listings", id: false, force: :cascade do |t|
+    t.bigint "category_id", null: false
+    t.bigint "listing_id", null: false
+    t.index ["category_id", "listing_id"], name: "index_categories_listings_on_category_id_and_listing_id"
+    t.index ["listing_id", "category_id"], name: "index_categories_listings_on_listing_id_and_category_id", unique: true
   end
 
   create_table "double_entry_account_balances", force: :cascade do |t|
@@ -114,14 +121,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_18_060342) do
 
   create_table "listings", force: :cascade do |t|
     t.boolean "active", default: true, null: false
-    t.bigint "category_id", null: false
     t.datetime "created_at", null: false
     t.text "description"
     t.integer "kind", null: false
     t.string "title", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
-    t.index ["category_id"], name: "index_listings_on_category_id"
     t.index ["user_id"], name: "index_listings_on_user_id"
   end
 
@@ -156,7 +161,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_18_060342) do
   add_foreign_key "identities", "users"
   add_foreign_key "interests", "listings"
   add_foreign_key "interests", "users"
-  add_foreign_key "listings", "categories"
   add_foreign_key "listings", "users"
   add_foreign_key "sessions", "users"
 end

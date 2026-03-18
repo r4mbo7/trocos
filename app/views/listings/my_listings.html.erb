@@ -15,7 +15,7 @@
           <tr>
             <th><%= t("listings.form.title") %></th>
             <th><%= t("listings.my_listings.type") %></th>
-            <th><%= t("listings.my_listings.category") %></th>
+            <th><%= t("listings.my_listings.categories") %></th>
             <th><%= t("listings.my_listings.status") %></th>
             <th><%= t("listings.my_listings.interests") %></th>
             <th></th>
@@ -30,7 +30,7 @@
                   <%= t("listings.kinds.#{listing.kind}") %>
                 </span>
               </td>
-              <td><%= listing.category.name %></td>
+              <td><div class="tags"><% listing.categories.each do |cat| %><span class="tag"><%= cat.name %></span><% end %></div></td>
               <td>
                 <span class="tag <%= listing.active? ? 'is-success is-light' : 'is-warning is-light' %>">
                   <%= listing.active? ? t("listings.my_listings.active") : t("listings.my_listings.inactive") %>

@@ -25,14 +25,21 @@
     </div>
   </div>
 
-  <div class="field">
-    <label class="label"><%= t("listings.form.category") %></label>
-    <div class="control">
-      <div class="select is-fullwidth">
-        <%= form.collection_select :category_id, @categories, :id, :name, { prompt: t("listings.form.select_category") }, class: "input" %>
+  <% if @categories.any? %>
+    <div class="field">
+      <label class="label"><%= t("listings.form.categories") %></label>
+      <div class="control">
+        <div class="tags">
+          <% @categories.each do |category| %>
+            <label class="checkbox tag is-medium mr-2 mb-2">
+              <%= form.check_box :category_ids, { multiple: true, checked: listing.category_ids.include?(category.id) }, category.id, nil %>
+              <%= category.name %>
+            </label>
+          <% end %>
+        </div>
       </div>
     </div>
-  </div>
+  <% end %>
 
   <div class="field">
     <label class="label"><%= t("listings.form.description") %></label>

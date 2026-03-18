@@ -1,0 +1,7 @@
+alice_offer_tech:
+  category_id: <%= ActiveRecord::FixtureSet.identify(:tech) %>
+  listing_id: <%= ActiveRecord::FixtureSet.identify(:alice_offer) %>
+
+bob_request_design:
+  category_id: <%= ActiveRecord::FixtureSet.identify(:design) %>
+  listing_id: <%= ActiveRecord::FixtureSet.identify(:bob_request) %>

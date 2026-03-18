@@ -27,7 +27,9 @@
                     <p class="is-size-5 has-text-weight-bold"><%= listing.title %></p>
                     <div class="tags mt-1">
                       <span class="tag <%= listing.offer? ? 'is-success' : 'is-info' %>"><%= t("listings.kinds.#{listing.kind}") %></span>
-                      <span class="tag is-light"><%= listing.category.name %></span>
+                      <% listing.categories.each do |category| %>
+                        <span class="tag"><%= category.name %></span>
+                      <% end %>
                     </div>
                   </div>
                 </div>

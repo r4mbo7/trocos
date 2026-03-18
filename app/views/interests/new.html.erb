@@ -10,7 +10,9 @@
             <span class="tag <%= @listing.offer? ? 'is-success' : 'is-info' %> mr-2">
               <%= t("listings.kinds.#{@listing.kind}") %>
             </span>
-            <span class="tag is-light mr-2"><%= @listing.category.name %></span>
+            <% @listing.categories.each do |category| %>
+              <span class="tag mr-2"><%= category.name %></span>
+            <% end %>
             <%= t("interests.new.by") %>
             <%= link_to @listing.user.name, member_path(@listing.user) %>
             &middot;
