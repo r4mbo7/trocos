@@ -18,7 +18,7 @@
           <tr>
             <td><%= member.name %></td>
             <td><%= member.email_address %></td>
-            <td><span class="tag <%= member.admin? ? 'is-info' : 'is-light' %>"><%= member.role %></span></td>
+            <td><span class="tag <%= member.admin? ? 'is-info' : 'is-warning' %>"><%= member.role %></span></td>
             <td>
               <span class="tag <%= member.active? ? 'is-success is-light' : 'is-danger is-light' %>">
                 <%= member.active? ? t("admin.members.index.active") : t("admin.members.index.deactivated") %>
