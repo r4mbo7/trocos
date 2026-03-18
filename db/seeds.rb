@@ -1,17 +1,9 @@
 # Create default categories
 categories = [
-  "Development",
+  "Tech",
   "Design",
-  "Marketing",
-  "Writing",
-  "Translation",
-  "Photography",
-  "Video",
-  "Music",
-  "Teaching",
-  "Consulting",
-  "Project Management",
-  "Other"
+  "Growth",
+  "Strategy"
 ]
 
 categories.each_with_index do |name, index|
