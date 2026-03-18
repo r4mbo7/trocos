@@ -418,6 +418,7 @@ fr:
     closing: "Ne laissez plus vos compétences dormir. Échangez votre temps, construisez ensemble."
     cta_join: "Rejoindre la communauté"
     cta_listings: "Parcourir les annonces"
+    source_code: "Code source sur GitLab"
 
   oauth:
     success: "Connecté avec %{provider}"

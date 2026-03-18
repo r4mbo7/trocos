@@ -363,6 +363,7 @@ en:
     closing: "Don't let your skills go to waste. Exchange your time, build together."
     cta_join: "Join the community"
     cta_listings: "Browse listings"
+    source_code: "Source code on GitLab"
 
   oauth:
     success: "Signed in with %{provider}"

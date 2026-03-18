@@ -1,18 +1,18 @@
 # TrocOS
 
-Community time banking platform. Members list skills they offer and services they need, then exchange time — 1 hour of coding = 1 hour of marketing — using a double-entry time bank ledger. No money changes hands.
+An open-source, self-hosted time banking platform for communities. One hour of coding equals one hour of marketing — no money changes hands.
 
-Built for online communities (Discord, Slack, etc.) that want to turn passive member directories into active, collaborative economies.
+Communities have talents and needs in equal measure, yet projects stall from isolation and lack of resources. TrocOS turns a passive member directory into an active exchange economy where every member's time is valued equally. Read the [manifesto](MANIFESTO.md) to learn more.
 
-## Features
+Members post what they can offer and what they need, then exchange time through a dual-confirmation workflow backed by a double-entry ledger:
 
-- **Listings** — members post offers and requests organized by categories
-- **Time bank** — double-entry bookkeeping tracks balances (powered by [double_entry](https://github.com/envato/double_entry))
-- **Exchanges** — dual-confirmation workflow ensures both parties agree
+- **Listings** — publish offers and requests, organized by categories
+- **Time bank** — double-entry bookkeeping tracks balances ([double_entry](https://github.com/envato/double_entry))
+- **Exchanges** — both parties confirm before balances update atomically
 - **Member directory** — browse members and their active listings
 - **OAuth** — sign in with GitHub, Discord, or Slack (plus email/password)
 - **Admin dashboard** — manage members, categories, exchanges, and site settings
-- **Email notifications** — members get notified when an exchange needs confirmation
+- **Notifications** — email alerts when an exchange needs confirmation
 - **Self-hosted** — single-tenant, one instance per community
 
 ## Requirements
