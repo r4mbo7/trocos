@@ -11,7 +11,7 @@ class InterestMailerTest < ActionMailer::TestCase
     assert_equal [ @interest.listing.user.email_address ], email.to
     assert_includes email.subject, @interest.listing.title
     assert_includes email.body.encoded, @interest.user.name
-    assert_includes email.body.encoded, ERB::Util.html_escape(@interest.message)
+    assert_includes email.body.encoded, @interest.message
     assert_includes email.body.encoded, @interest.user.email_address
   end
 
