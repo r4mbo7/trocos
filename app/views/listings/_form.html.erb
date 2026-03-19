@@ -31,7 +31,7 @@
       <div class="control">
         <div class="tags">
           <% @categories.each do |category| %>
-            <label class="checkbox tag is-medium mr-2 mb-2">
+            <label class="checkbox tag is-medium mr-2 mb-2" style="display: inline-flex; align-items: center; gap: 0.25em;">
               <%= form.check_box :category_ids, { multiple: true, checked: listing.category_ids.include?(category.id) }, category.id, nil %>
               <%= category.name %>
             </label>
