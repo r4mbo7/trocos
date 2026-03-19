@@ -1,7 +1,7 @@
 ---
 title: "feat: TrocOS v1 — Community Time Banking Platform"
 type: feat
-status: active
+status: completed
 date: 2026-03-10
 origin: docs/brainstorms/2026-03-10-trocos-v1-brainstorm.md
 ---
@@ -25,7 +25,7 @@ Online communities have members with diverse skills but no structured way to exc
 A Rails 8 application with:
 - **Open registration** with email/password + OAuth (Discord, Slack, GitHub)
 - **Member profiles** with skills, bio, and external platform links
-- **Listings** (offers & requests) organized by admin-managed categories
+- **Listings** (offers & requests) optionally tagged with admin-managed categories
 - **Time bank ledger** using double-entry bookkeeping (via `double_entry` gem)
 - **Exchange lifecycle** with dual-confirmation and email notifications
 - **Admin dashboard** for community management
@@ -72,7 +72,7 @@ erDiagram
     User ||--o{ Listing : "has many"
     User ||--o{ Exchange : "provider"
     User ||--o{ Exchange : "receiver"
-    Listing }o--|| Category : "belongs to"
+    Listing }o--o{ Category : "has and belongs to many"
     Exchange }o--o| Listing : "optionally linked"
 
     User {
@@ -108,7 +108,6 @@ erDiagram
     Listing {
         bigint id PK
         bigint user_id FK "not null"
-        bigint category_id FK "not null"
         integer kind "not null (enum: offer/request)"
         string title "not null, max 100"
         text description "max 2000"
@@ -138,7 +137,7 @@ erDiagram
         bigint id PK
         string site_name "default: TrocOS"
         string site_url
-        decimal seed_balance "default: 5.0"
+        decimal seed_balance "default: 0.0"
         datetime created_at
         datetime updated_at
     }
@@ -148,7 +147,7 @@ erDiagram
 
 - `User.role` is an enum: `{ member: 0, admin: 1 }`.
 - `Identity` stores OAuth provider data. Indexed on `[provider, uid]` unique.
-- `Listing` uses a `kind` enum: `{ offer: 0, request: 1 }`. Single model avoids duplicating controllers, views, and policies. Scopes: `Listing.offers`, `Listing.requests`.
+- `Listing` uses a `kind` enum: `{ offer: 0, request: 1 }`. Single model avoids duplicating controllers, views, and policies. Scopes: `Listing.offers`, `Listing.requests`. Categories are optional and many-to-many via a `categories_listings` join table.
 - `Exchange.status` enum: `{ pending: 0, provider_confirmed: 1, receiver_confirmed: 2, completed: 3, cancelled: 4 }`.
 - `Exchange.created_by_id` tracks who initiated (for knowing who still needs to confirm).
 - Exchanges are **freestanding** — `listing_id` is optional. Members can record exchanges for unlisted work.
@@ -246,18 +245,18 @@ All pages require authentication. No public-facing pages except login/register.
 
 **Tasks:**
 
-- [ ] `rails new trocos --database=postgresql --css=bulma`
-- [ ] Run `bin/rails generate authentication`
-- [ ] Add `role` enum to User model (`member`, `admin`)
-- [ ] Add `name`, `bio`, `external_profile_url` fields to User
-- [ ] Create `Installation` model (singleton) with `site_name`, `site_url`, `seed_balance`
-- [ ] Create `rake trocos:setup` task — prompts for admin email/password, creates admin user and Installation record
-- [ ] Set up OmniAuth with Discord, Slack, GitHub providers
-- [ ] Create `Identity` model and `OauthCallbacksController`
-- [ ] Registration page (email/password + OAuth buttons)
-- [ ] Login page (email/password + OAuth buttons)
-- [ ] Basic layout with Bulma: navbar, footer, flash messages
-- [ ] Pundit setup with base policies
+- [x] `rails new trocos --database=postgresql --css=bulma`
+- [x] Run `bin/rails generate authentication`
+- [x] Add `role` enum to User model (`member`, `admin`)
+- [x] Add `name`, `bio`, `external_profile_url` fields to User
+- [x] Create `Installation` model (singleton) with `site_name`, `site_url`, `seed_balance`
+- [x] Create `rake trocos:setup` task — prompts for admin email/password, creates admin user and Installation record
+- [x] Set up OmniAuth with Discord, Slack, GitHub providers
+- [x] Create `Identity` model and `OauthCallbacksController`
+- [x] Registration page (email/password + OAuth buttons)
+- [x] Login page (email/password + OAuth buttons)
+- [x] Basic layout with Bulma: navbar, footer, flash messages
+- [x] Pundit setup with base policies
 
 **Files:**
 
@@ -283,14 +282,14 @@ app/views/registrations/new.html.erb
 
 **Tasks:**
 
-- [ ] Add `double_entry` gem, run its migrations
-- [ ] Configure double-entry accounts and transfers (`config/initializers/double_entry.rb`)
-- [ ] Seed new members with `Installation.instance.seed_balance` hours on registration
-- [ ] Create `Category` model with `name` and `position`
-- [ ] Admin categories CRUD (`Admin::CategoriesController`)
-- [ ] Admin settings page to edit `Installation` (site name, seed balance)
-- [ ] Member dashboard showing current balance
-- [ ] Balance history page (list of ledger entries for current user)
+- [x] Add `double_entry` gem, run its migrations
+- [x] Configure double-entry accounts and transfers (`config/initializers/double_entry.rb`)
+- [x] Seed new members with `Installation.instance.seed_balance` hours on registration
+- [x] Create `Category` model with `name` and `position`
+- [x] Admin categories CRUD (`Admin::CategoriesController`)
+- [x] Admin settings page to edit `Installation` (site name, seed balance)
+- [x] Member dashboard showing current balance
+- [x] Balance history page (list of ledger entries for current user)
 
 **Files:**
 
@@ -311,14 +310,14 @@ app/views/dashboard/show.html.erb
 
 **Tasks:**
 
-- [ ] Create `Listing` model with `kind` enum (`offer`, `request`), validations (title max 100, description max 2000, category required)
-- [ ] Scopes: `Listing.offers`, `Listing.requests`, `Listing.active`
-- [ ] `ListingsController` — CRUD for current user's listings + index for browsing all active listings
-- [ ] Filter by kind (offers/requests) and category on index page
-- [ ] Toggle active/inactive on listings
-- [ ] Member profile page showing their listings, bio, external link
-- [ ] Member directory page (list all active members)
-- [ ] Pagination with `pagy`
+- [x] Create `Listing` model with `kind` enum (`offer`, `request`), validations (title max 100, description max 2000), optional many-to-many categories
+- [x] Scopes: `Listing.offers`, `Listing.requests`, `Listing.active`
+- [x] `ListingsController` — CRUD for current user's listings + index for browsing all active listings
+- [x] Filter by kind (offers/requests) and category on index page
+- [x] Toggle active/inactive on listings
+- [x] Member profile page showing their listings, bio, external link
+- [x] Member directory page (list all active members)
+- [x] Pagination with `pagy`
 
 **Files:**
 
@@ -338,15 +337,15 @@ app/policies/listing_policy.rb
 
 **Tasks:**
 
-- [ ] Create `Exchange` model with state machine (pending → confirmed → completed / cancelled)
-- [ ] `ExchangesController` — create, confirm, cancel, index (own exchanges)
-- [ ] `Exchange#confirm_by(user)` method implementing the state machine
-- [ ] On completion: atomic double-entry transfer in a transaction
-- [ ] Prevent self-exchanges (validation)
-- [ ] `ExchangeMailer` — email notification when exchange is pending your confirmation
-- [ ] Solid Queue job for sending exchange notification emails
-- [ ] Dashboard: pending exchanges indicator
-- [ ] Admin: view all exchanges page (`Admin::ExchangesController`)
+- [x] Create `Exchange` model with state machine (pending → confirmed → completed / cancelled)
+- [x] `ExchangesController` — create, confirm, cancel, index (own exchanges)
+- [x] `Exchange#confirm_by(user)` method implementing the state machine
+- [x] On completion: atomic double-entry transfer in a transaction
+- [x] Prevent self-exchanges (validation)
+- [x] `ExchangeMailer` — email notification when exchange is pending your confirmation
+- [x] Solid Queue job for sending exchange notification emails
+- [x] Dashboard: pending exchanges indicator
+- [x] Admin: view all exchanges page (`Admin::ExchangesController`)
 
 **Files:**
 
@@ -369,16 +368,16 @@ app/policies/exchange_policy.rb
 
 **Tasks:**
 
-- [ ] Admin members list with deactivate/reactivate actions (`Admin::MembersController`)
-- [ ] Soft delete: deactivated members can't log in, their listings hidden from browse, exchange history preserved
-- [ ] Admin dashboard with stats (total members, total exchanges, total hours exchanged)
-- [ ] Handle category deletion: prevent deletion if listings reference it (show error)
-- [ ] `bin/setup` script (idempotent: bundle, yarn, db:prepare, db:seed)
-- [ ] `docker-compose.yml` for self-hosting (app + PostgreSQL)
-- [ ] Seed file with sample categories
-- [ ] AGPL-3.0 license
-- [ ] README with quick start, requirements, configuration
-- [ ] CONTRIBUTING.md
+- [x] Admin members list with deactivate/reactivate actions (`Admin::MembersController`)
+- [x] Soft delete: deactivated members can't log in, their listings hidden from browse, exchange history preserved
+- [x] Admin dashboard with stats (total members, total exchanges, total hours exchanged)
+- [x] Handle category deletion: categories use many-to-many, deleting a category removes join records only
+- [x] `bin/setup` script (idempotent: bundle, yarn, db:prepare, db:seed)
+- [x] `docker-compose.yml` for self-hosting (app + PostgreSQL)
+- [x] Seed file with sample categories
+- [x] AGPL-3.0 license
+- [x] README with quick start, requirements, configuration
+- [x] CONTRIBUTING.md
 
 **Files:**
 
@@ -420,33 +419,33 @@ CONTRIBUTING.md
 
 ### Functional Requirements
 
-- [ ] Admin can be created via `rake trocos:setup`
-- [ ] Users can register with email/password or OAuth (Discord, Slack, GitHub)
-- [ ] New users receive configurable seed balance (default 5 hours)
-- [ ] Members can create, edit, deactivate, and delete their listings
-- [ ] Listings belong to admin-managed categories
-- [ ] Members can browse all active listings, filtered by category
-- [ ] Members can view a directory of all active members
-- [ ] Either party can initiate an exchange specifying provider, receiver, hours, and description
-- [ ] Counterparty receives email notification and sees pending exchange on dashboard
-- [ ] Both parties must confirm for exchange to complete
-- [ ] On completion, provider balance increases and receiver balance decreases atomically
-- [ ] Either party can cancel a pending exchange
-- [ ] Balances can go negative (no floor)
-- [ ] Members can view their own balance and transaction history
-- [ ] Members cannot see other members' balances
-- [ ] Admin can manage categories (CRUD)
-- [ ] Admin can set seed balance and site name
-- [ ] Admin can view all exchanges
-- [ ] Admin can deactivate/reactivate members
-- [ ] Deactivated members cannot log in; their listings are hidden
+- [x] Admin can be created via `rake trocos:setup`
+- [x] Users can register with email/password or OAuth (Discord, Slack, GitHub)
+- [x] New users receive configurable seed balance (default 0 hours)
+- [x] Members can create, edit, deactivate, and delete their listings
+- [x] Listings can optionally have multiple admin-managed categories
+- [x] Members can browse all active listings, filtered by category
+- [x] Members can view a directory of all active members
+- [x] Either party can initiate an exchange specifying provider, receiver, hours, and description
+- [x] Counterparty receives email notification and sees pending exchange on dashboard
+- [x] Both parties must confirm for exchange to complete
+- [x] On completion, provider balance increases and receiver balance decreases atomically
+- [x] Either party can cancel a pending exchange
+- [x] Balances can go negative (no floor)
+- [x] Members can view their own balance and transaction history
+- [x] Members cannot see other members' balances
+- [x] Admin can manage categories (CRUD)
+- [x] Admin can set seed balance and site name
+- [x] Admin can view all exchanges
+- [x] Admin can deactivate/reactivate members
+- [x] Deactivated members cannot log in; their listings are hidden
 
 ### Non-Functional Requirements
 
-- [ ] Self-hostable via Docker Compose (single command: `docker compose up`)
-- [ ] No Redis dependency (Solid Queue/Cache/Cable on PostgreSQL)
-- [ ] Responsive UI via Bulma
-- [ ] AGPL-3.0 licensed
+- [x] Self-hostable via Docker Compose (single command: `docker compose up`)
+- [x] No Redis dependency (Solid Queue/Cache/Cable on PostgreSQL)
+- [x] Responsive UI via Bulma
+- [x] AGPL-3.0 licensed
 
 ## Dependencies & Prerequisites
 
