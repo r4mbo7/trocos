@@ -35,7 +35,7 @@
                 </div>
               </div>
               <% if listing.description.present? %>
-                <p><%= listing.description %></p>
+                <%= simple_format(listing.description) %>
               <% end %>
             </div>
           <% end %>

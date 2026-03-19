@@ -2,7 +2,7 @@
 
 <% if @interest.message.present? %>
   <p><%= t(".intro_with_message", name: @interested_user.name, title: @listing.title) %></p>
-  <blockquote><%= @interest.message %></blockquote>
+  <blockquote><%= simple_format(@interest.message) %></blockquote>
 <% else %>
   <p><%= t(".intro_without_message", name: @interested_user.name, title: @listing.title) %></p>
 <% end %>

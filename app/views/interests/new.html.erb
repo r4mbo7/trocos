@@ -22,7 +22,7 @@
       </div>
       <% if @listing.description.present? %>
         <div class="content">
-          <p><%= @listing.description %></p>
+          <%= simple_format(@listing.description) %>
         </div>
       <% end %>
     </div>
