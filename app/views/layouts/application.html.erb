@@ -22,8 +22,12 @@
   <body class="is-flex is-flex-direction-column" style="min-height: 100vh;">
     <nav class="navbar is-dark" role="navigation" aria-label="main navigation">
       <div class="navbar-brand">
-        <%= link_to root_path, class: "navbar-item" do %>
-          <strong>TrocOS</strong>
+        <% if authenticated? %>
+          <%= link_to t("layouts.navbar.my_profile"), root_path, class: "navbar-item" %>
+        <% else %>
+          <%= link_to root_path, class: "navbar-item" do %>
+            <strong>TrocOS</strong>
+          <% end %>
         <% end %>
       </div>
 
