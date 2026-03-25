@@ -1,10 +1,10 @@
 # Configuration OAuth
 
-TrocOS supporte la connexion avec GitHub, Discord et Slack en plus de l'email et du mot de passe. Les boutons OAuth n'apparaissent que si les identifiants correspondants sont configurés — l'application fonctionne parfaitement avec uniquement email/mot de passe.
+TrocOS supporte la connexion avec GitHub, Discord et Slack en plus de l'email et du mot de passe. Les boutons OAuth n'apparaissent que si les variables d'environnement correspondantes sont définies — l'application fonctionne parfaitement avec uniquement email/mot de passe.
 
 ## Comment ça fonctionne
 
-Les identifiants OAuth sont stockés dans les credentials chiffrés de Rails. Exécutez `bin/rails credentials:edit` pour ouvrir le fichier de credentials, puis ajoutez vos clés.
+Les identifiants OAuth sont transmis via des variables d'environnement. Définissez uniquement les fournisseurs que vous souhaitez activer ; laissez les autres non définis.
 
 Le format de l'URL de callback pour tous les fournisseurs est :
 
@@ -29,18 +29,11 @@ Remplissez :
 
 Sauvegardez votre **Client ID** et **Client Secret**.
 
-### 2. Ajouter les credentials
+### 2. Définir les variables d'environnement
 
 ```sh
-bin/rails credentials:edit
-```
-
-Ajoutez :
-
-```yaml
-github:
-  client_id: votre_client_id
-  client_secret: votre_client_secret
+GITHUB_CLIENT_ID=votre_client_id
+GITHUB_CLIENT_SECRET=votre_client_secret
 ```
 
 ---
@@ -61,18 +54,11 @@ Notez votre **Client ID** et **Client Secret** depuis l'onglet OAuth2.
 
 Scopes requis : `identify`, `email`
 
-### 2. Ajouter les credentials
+### 2. Définir les variables d'environnement
 
 ```sh
-bin/rails credentials:edit
-```
-
-Ajoutez :
-
-```yaml
-discord:
-  client_id: votre_client_id
-  client_secret: votre_client_secret
+DISCORD_CLIENT_ID=votre_client_id
+DISCORD_CLIENT_SECRET=votre_client_secret
 ```
 
 ---
@@ -93,22 +79,15 @@ Scopes requis (sous **User Token Scopes**) : `openid`, `email`, `profile`
 
 Sauvegardez votre **Client ID** et **Client Secret**.
 
-### 2. Ajouter les credentials
+### 2. Définir les variables d'environnement
 
 ```sh
-bin/rails credentials:edit
-```
-
-Ajoutez :
-
-```yaml
-slack:
-  client_id: votre_client_id
-  client_secret: votre_client_secret
+SLACK_CLIENT_ID=votre_client_id
+SLACK_CLIENT_SECRET=votre_client_secret
 ```
 
 ---
 
 ## Vérification
 
-Après avoir redémarré l'application, la page de connexion affichera les boutons OAuth pour chaque fournisseur configuré. Si les credentials d'un fournisseur sont manquants ou invalides, son bouton n'apparaîtra pas — c'est intentionnel et sécurisé.
+Après avoir redémarré l'application, la page de connexion affichera les boutons OAuth pour chaque fournisseur configuré. Si les variables d'un fournisseur sont absentes, son bouton n'apparaîtra pas — c'est intentionnel et sécurisé.

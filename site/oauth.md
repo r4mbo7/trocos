@@ -1,10 +1,10 @@
 # OAuth Setup
 
-TrocOS supports sign-in with GitHub, Discord, and Slack in addition to email and password. OAuth buttons only appear when the corresponding credentials are configured — the app works fine with email/password only.
+TrocOS supports sign-in with GitHub, Discord, and Slack in addition to email and password. OAuth buttons only appear when the corresponding environment variables are set — the app works fine with email/password only.
 
 ## How it works
 
-OAuth credentials are stored in Rails encrypted credentials. Run `bin/rails credentials:edit` to open the credentials file, then add your provider keys.
+OAuth credentials are passed as environment variables. Set only the providers you want to enable; leave the others unset.
 
 The callback URL pattern for all providers is:
 
@@ -29,18 +29,11 @@ Fill in:
 
 Save your **Client ID** and **Client Secret**.
 
-### 2. Add credentials
+### 2. Set environment variables
 
 ```sh
-bin/rails credentials:edit
-```
-
-Add:
-
-```yaml
-github:
-  client_id: your_client_id
-  client_secret: your_client_secret
+GITHUB_CLIENT_ID=your_client_id
+GITHUB_CLIENT_SECRET=your_client_secret
 ```
 
 ---
@@ -61,18 +54,11 @@ Note your **Client ID** and **Client Secret** from the OAuth2 tab.
 
 Required scopes: `identify`, `email`
 
-### 2. Add credentials
+### 2. Set environment variables
 
 ```sh
-bin/rails credentials:edit
-```
-
-Add:
-
-```yaml
-discord:
-  client_id: your_client_id
-  client_secret: your_client_secret
+DISCORD_CLIENT_ID=your_client_id
+DISCORD_CLIENT_SECRET=your_client_secret
 ```
 
 ---
@@ -93,22 +79,15 @@ Required scopes (under **User Token Scopes**): `openid`, `email`, `profile`
 
 Save your **Client ID** and **Client Secret**.
 
-### 2. Add credentials
+### 2. Set environment variables
 
 ```sh
-bin/rails credentials:edit
-```
-
-Add:
-
-```yaml
-slack:
-  client_id: your_client_id
-  client_secret: your_client_secret
+SLACK_CLIENT_ID=your_client_id
+SLACK_CLIENT_SECRET=your_client_secret
 ```
 
 ---
 
 ## Verify
 
-After restarting the app, the sign-in page will show OAuth buttons for each configured provider. If a provider's credentials are missing or invalid, its button won't appear — this is intentional and safe.
+After restarting the app, the sign-in page will show OAuth buttons for each configured provider. If a provider's variables are missing, its button won't appear — this is intentional and safe.
