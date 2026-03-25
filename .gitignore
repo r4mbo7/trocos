@@ -30,8 +30,9 @@
 
 /public/assets
 
-# Ignore key files for decrypting credentials and more.
+# Ignore key files and credentials (each deployer generates their own).
 /config/*.key
+/config/credentials.yml.enc
 
 
 /app/assets/builds/*

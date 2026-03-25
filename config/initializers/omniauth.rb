@@ -1,17 +1,17 @@
 Rails.application.config.middleware.use OmniAuth::Builder do
   provider :github,
-    Rails.application.credentials.dig(:github, :client_id),
-    Rails.application.credentials.dig(:github, :client_secret),
+    ENV["GITHUB_CLIENT_ID"],
+    ENV["GITHUB_CLIENT_SECRET"],
     scope: "user:email"
 
   provider :discord,
-    Rails.application.credentials.dig(:discord, :client_id),
-    Rails.application.credentials.dig(:discord, :client_secret),
+    ENV["DISCORD_CLIENT_ID"],
+    ENV["DISCORD_CLIENT_SECRET"],
     scope: "identify email"
 
   provider :slack_openid,
-    Rails.application.credentials.dig(:slack, :client_id),
-    Rails.application.credentials.dig(:slack, :client_secret),
+    ENV["SLACK_CLIENT_ID"],
+    ENV["SLACK_CLIENT_SECRET"],
     scope: "openid,email,profile"
 end
 

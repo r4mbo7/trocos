@@ -7,13 +7,13 @@ Heroku est un PaaS reconnu qui simplifie le déploiement de TrocOS. Il gère Pos
 Inscrivez-vous sur [heroku.com](https://heroku.com) et créez une nouvelle application depuis le tableau de bord ou le CLI :
 
 ```sh
-heroku create <nom-de-votre-app>
+heroku create trocos
 ```
 
 ## 2. Ajouter Heroku Postgres
 
 ```sh
-heroku addons:create heroku-postgresql:essential-0 --app <nom-de-votre-app>
+heroku addons:create heroku-postgresql:essential-0 --app trocos
 ```
 
 Cela provisionne une base de données PostgreSQL et définit automatiquement `DATABASE_URL`.
@@ -21,48 +21,52 @@ Cela provisionne une base de données PostgreSQL et définit automatiquement `DA
 ## 3. Définir les variables de configuration
 
 ```sh
-heroku config:set RAILS_ENV=production --app <nom-de-votre-app>
-heroku config:set RAILS_MASTER_KEY=$(cat config/master.key) --app <nom-de-votre-app>
-heroku config:set SECRET_KEY_BASE=$(rails secret) --app <nom-de-votre-app>
+heroku config:set RAILS_ENV=production --app trocos
+heroku config:set SECRET_KEY_BASE=$(rails secret) --app trocos
 ```
+
+**Fournisseurs OAuth (optionnel)** — définissez uniquement les variables des fournisseurs que vous souhaitez activer :
+
+```sh
+heroku config:set GITHUB_CLIENT_ID=... GITHUB_CLIENT_SECRET=... --app trocos
+heroku config:set DISCORD_CLIENT_ID=... DISCORD_CLIENT_SECRET=... --app trocos
+heroku config:set SLACK_CLIENT_ID=... SLACK_CLIENT_SECRET=... --app trocos
+```
+
+Consultez le guide [Configuration OAuth](/fr/oauth) pour créer ces identifiants.
 
 ## 4. Déployer
 
 Connectez votre dépôt GitLab ou GitHub depuis le tableau de bord Heroku (Paramètres → Déploiement), ou poussez directement :
 
 ```sh
-heroku git:remote --app <nom-de-votre-app>
+heroku git:remote --app trocos
 git push heroku main
 ```
 
-## 5. Lancer les migrations et la configuration initiale
+Heroku exécute les migrations automatiquement lors du déploiement.
+
+## 5. Configuration initiale
 
 ```sh
-heroku run bash --app <nom-de-votre-app>
+heroku run bundle exec rails trocos:setup --app trocos
 ```
 
-Puis :
-
-```sh
-bundle exec rails db:migrate
-bundle exec rails trocos:setup
-```
-
-La tâche `trocos:setup` crée votre premier compte administrateur.
+Cette commande crée votre premier compte administrateur.
 
 ## 6. Ouvrir votre application
 
 ```sh
-heroku open --app <nom-de-votre-app>
+heroku open --app trocos
 ```
 
-Votre instance TrocOS est disponible à `https://<nom-de-votre-app>.herokuapp.com`.
+Votre instance TrocOS est disponible à `https://trocos.herokuapp.com`.
 
 ## Optionnel : Domaine personnalisé
 
 ```sh
-heroku domains:add www.example.com --app <nom-de-votre-app>
-heroku certs:auto:enable --app <nom-de-votre-app>
+heroku domains:add www.example.com --app trocos
+heroku certs:auto:enable --app trocos
 ```
 
 Heroku génère automatiquement un certificat Let's Encrypt quand l'ACM SSL est activé.

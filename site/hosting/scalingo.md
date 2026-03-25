@@ -17,10 +17,19 @@ In **Environment**, add the following:
 | Variable | Value |
 |---|---|
 | `RAILS_ENV` | `production` |
-| `RAILS_MASTER_KEY` | Run `rails credentials:edit` locally — this generates `config/master.key`. Use its content. |
 | `SECRET_KEY_BASE` | Run `rails secret` to generate a value |
 
 `DATABASE_URL` is already set by the PostgreSQL add-on.
+
+**OAuth providers (optional)** — only set the variables for the providers you want to enable:
+
+| Variable | Description |
+|---|---|
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | GitHub OAuth app credentials |
+| `DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET` | Discord OAuth app credentials |
+| `SLACK_CLIENT_ID` / `SLACK_CLIENT_SECRET` | Slack OAuth app credentials |
+
+See the [OAuth Setup](/oauth) guide to create these app credentials.
 
 ## 4. Deploy
 
