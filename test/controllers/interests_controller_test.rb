@@ -106,7 +106,7 @@ class InterestsControllerTest < ActionDispatch::IntegrationTest
 
     patch dismiss_interest_path(interest)
     assert interest.reload.dismissed?
-    assert_redirected_to my_listings_path
+    assert_redirected_to root_path
   end
 
   test "dismiss by non-author is rejected" do

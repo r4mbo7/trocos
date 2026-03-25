@@ -1,0 +1,32 @@
+stages:
+  - test
+
+variables:
+  POSTGRES_DB: trocos_test
+  POSTGRES_USER: trocos
+  POSTGRES_PASSWORD: trocos
+  DATABASE_URL: "postgresql://trocos:trocos@postgres/trocos_test"
+  RAILS_ENV: test
+  BUNDLE_WITHOUT: ""
+
+rubocop:
+  image: ruby:3.2
+  stage: test
+  before_script:
+    - bundle install --jobs 4 --retry 3
+  script:
+    - bundle exec rubocop
+
+tests:
+  image: ruby:3.2
+  stage: test
+  before_script:
+    - curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+    - apt-get install -y nodejs
+    - bundle install --jobs 4 --retry 3
+  services:
+    - name: postgres:16
+      alias: postgres
+  script:
+    - bundle exec rails db:schema:load
+    - bundle exec rails test

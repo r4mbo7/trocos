@@ -5,9 +5,9 @@ en:
 
   layouts:
     navbar:
+      my_profile: "My Profile"
       listings: "Listings"
       members: "Members"
-      my_listings: "My Listings"
       exchanges: "Exchanges"
       admin: "Admin"
       sign_out: "Sign out"
@@ -19,9 +19,14 @@ en:
 
   dashboard:
     show:
-      welcome: "Welcome, %{name}"
+      title: "My Profile"
       your_balance: "Your Balance"
       pending_exchanges: "Pending Exchanges"
+      edit_profile: "Edit Profile"
+      browse_listings: "Browse Listings"
+      no_bio: "No bio yet"
+      no_link: "No link yet"
+      member_since: "Member since %{date}"
       awaiting_confirmation:
         one: "You have 1 exchange awaiting your confirmation."
         other: "You have %{count} exchanges awaiting your confirmation."
@@ -133,10 +138,10 @@ en:
       create_one: "Create one"
     new:
       title: "New listing"
-      back: "Back to my listings"
+      back: "Back to my profile"
     edit:
       title: "Edit listing"
-      back: "Back to my listings"
+      back: "Back to my profile"
     kinds:
       offer: "Offer"
       request: "Request"

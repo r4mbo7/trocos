@@ -16,8 +16,6 @@ Rails.application.routes.draw do
     patch :withdraw, on: :member
     patch :dismiss, on: :member
   end
-  get "my-listings", to: "listings#my_listings", as: :my_listings
-
   resources :members, only: [ :index, :show ]
 
   resources :exchanges, only: [ :index, :new, :create ] do
