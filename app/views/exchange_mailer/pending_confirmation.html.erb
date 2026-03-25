@@ -11,4 +11,4 @@
   <% end %>
 </ul>
 
-<p><%= t(".action") %></p>
+<p><%== t(".action", link: link_to(t(".action_link_text"), new_session_url)) %></p>

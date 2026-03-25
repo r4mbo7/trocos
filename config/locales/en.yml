@@ -327,7 +327,8 @@ en:
       receiver: "Receiver:"
       time: "Time:"
       description: "Description:"
-      action: "Please sign in to confirm or cancel this exchange."
+      action: "Please %{link} to confirm or cancel this exchange."
+      action_link_text: "sign in"
     completed:
       subject: "Exchange completed"
       greeting: "Hi %{name},"
@@ -344,7 +345,8 @@ en:
       intro_with_message: "%{name} sent you a message about your listing \"%{title}\":"
       intro_without_message: "%{name} is interested in your listing \"%{title}\" and would like you to contact them."
       contact: "Contact info:"
-      action: "Sign in to view your listings and manage interests."
+      action: "%{link} to view your listings and manage interests."
+      action_link_text: "Sign in"
 
   manifesto:
     title: "The TrocOS Manifesto"

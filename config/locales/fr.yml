@@ -382,7 +382,8 @@ fr:
       receiver: "Bénéficiaire :"
       time: "Temps :"
       description: "Description :"
-      action: "Veuillez vous connecter pour confirmer ou annuler cet échange."
+      action: "Veuillez %{link} pour confirmer ou annuler cet échange."
+      action_link_text: "vous connecter"
     completed:
       subject: "Échange terminé"
       greeting: "Bonjour %{name},"
@@ -399,7 +400,8 @@ fr:
       intro_with_message: "%{name} vous a envoyé un message à propos de votre annonce \"%{title}\" :"
       intro_without_message: "%{name} est intéressé par votre annonce \"%{title}\" et souhaite que vous le contactiez."
       contact: "Coordonnées :"
-      action: "Connectez-vous pour voir vos annonces et gérer les intérêts."
+      action: "%{link} pour voir vos annonces et gérer les intérêts."
+      action_link_text: "Connectez-vous"
 
   manifesto:
     title: "Le Manifeste TrocOS"

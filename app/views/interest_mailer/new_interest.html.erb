@@ -13,4 +13,4 @@
   <%= mail_to @interested_user.email_address %>
 </p>
 
-<p><%= t(".action") %></p>
+<p><%== t(".action", link: link_to(t(".action_link_text"), new_session_url)) %></p>
