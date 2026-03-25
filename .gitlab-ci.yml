@@ -1,0 +1,31 @@
+stages:
+  - test
+
+variables:
+  POSTGRES_DB: trocos_test
+  POSTGRES_USER: trocos
+  POSTGRES_PASSWORD: trocos
+  DATABASE_URL: "postgresql://trocos:trocos@postgres/trocos_test"
+  RAILS_ENV: test
+  BUNDLE_WITHOUT: ""
+
+.ruby_base:
+  image: ruby:3.2
+  before_script:
+    - bundle install --jobs 4 --retry 3
+
+rubocop:
+  extends: .ruby_base
+  stage: test
+  script:
+    - bundle exec rubocop
+
+tests:
+  extends: .ruby_base
+  stage: test
+  services:
+    - name: postgres:16
+      alias: postgres
+  script:
+    - bundle exec rails db:schema:load
+    - bundle exec rails test
