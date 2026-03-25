@@ -4,7 +4,7 @@ Scalingo est un PaaS français, particulièrement adapté aux déploiements Troc
 
 ## 1. Créer votre application
 
-Inscrivez-vous sur [scalingo.com](https://scalingo.com) et créez une nouvelle application. Choisissez la région la plus proche de votre communauté.
+Inscrivez-vous sur [scalingo.com](https://scalingo.com) et créez une nouvelle application. Lors de la création, liez-la à votre fork GitLab de TrocOS — cela vous permet de déclencher des déploiements directement depuis le tableau de bord.
 
 ## 2. Ajouter l'extension PostgreSQL
 
@@ -17,42 +17,28 @@ Dans **Environnement**, ajoutez les variables suivantes :
 | Variable | Valeur |
 |---|---|
 | `RAILS_ENV` | `production` |
-| `RAILS_MASTER_KEY` | Contenu de `config/master.key` dans votre dépôt |
+| `RAILS_MASTER_KEY` | Exécutez `rails credentials:edit` en local — cela génère `config/master.key`. Utilisez son contenu. |
 | `SECRET_KEY_BASE` | Générez une valeur avec `rails secret` |
 
 `DATABASE_URL` est déjà défini par l'extension PostgreSQL.
 
-## 4. Connecter votre dépôt GitLab
+## 4. Déployer
 
-Dans **Déploiement**, connectez votre dépôt GitLab. Scalingo déploiera automatiquement à chaque push sur votre branche principale.
+Déclenchez un déploiement manuel depuis le tableau de bord — Scalingo compile l'application, exécute les migrations automatiquement et la rend accessible via votre URL Scalingo.
 
-Vous pouvez aussi déployer manuellement avec le [CLI Scalingo](https://doc.scalingo.com/platform/cli/start) :
+## 5. Configuration initiale
 
-```sh
-git remote add scalingo git@ssh.osc-fr1.scalingo.com:<nom-de-votre-app>.git
-git push scalingo main
-```
-
-## 5. Lancer les migrations et la configuration initiale
-
-Après le premier déploiement, ouvrez un conteneur one-off :
+Après le premier déploiement, exécutez la tâche de configuration avec le [CLI Scalingo](https://doc.scalingo.com/platform/cli/start) :
 
 ```sh
-scalingo --app <nom-de-votre-app> run bash
+scalingo --app <nom-de-votre-app> run bundle exec rails trocos:setup
 ```
 
-Puis exécutez :
-
-```sh
-bundle exec rails db:migrate
-bundle exec rails trocos:setup
-```
-
-La tâche `trocos:setup` crée votre premier compte administrateur.
+Cette commande crée votre premier compte administrateur.
 
 ## 6. Accéder à votre application
 
-Votre instance TrocOS est disponible à `https://<nom-de-votre-app>.osc-fr1.scalingo.io`.
+Votre instance TrocOS est disponible à l'URL indiquée dans votre tableau de bord Scalingo.
 
 ## Optionnel : Domaine personnalisé
 
