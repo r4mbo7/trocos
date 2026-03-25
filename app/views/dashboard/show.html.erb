@@ -36,6 +36,23 @@
       </div>
 
       <div class="column is-8">
+        <div class="level mb-4">
+          <div class="level-left">
+            <h3 class="title is-5"><%= t("listings.my_listings.title") %></h3>
+          </div>
+          <div class="level-right">
+            <%= link_to t("listings.my_listings.new_listing"), new_listing_path, class: "button is-primary" %>
+          </div>
+        </div>
+
+        <% if @listings.any? %>
+          <% @listings.each do |listing| %>
+            <%= render "listings/listing_card", listing: listing, management: true, interest_counts: @interest_counts %>
+          <% end %>
+        <% else %>
+          <p class="has-text-grey mb-5"><%= t("listings.my_listings.no_listings") %> <%= link_to t("listings.my_listings.create_one"), new_listing_path %>.</p>
+        <% end %>
+
         <div class="mb-5">
           <%= link_to t("dashboard.show.browse_listings"), listings_path, class: "button is-primary is-medium" %>
         </div>

@@ -63,7 +63,6 @@ fr:
       my_profile: "Mon profil"
       listings: "Annonces"
       members: "Membres"
-      my_listings: "Mes annonces"
       exchanges: "Échanges"
       admin: "Admin"
       sign_out: "Déconnexion"
@@ -194,10 +193,10 @@ fr:
       create_one: "Créer une annonce"
     new:
       title: "Nouvelle annonce"
-      back: "Retour à mes annonces"
+      back: "Retour à mon profil"
     edit:
       title: "Modifier l'annonce"
-      back: "Retour à mes annonces"
+      back: "Retour à mon profil"
     kinds:
       offer: "Offre"
       request: "Demande"

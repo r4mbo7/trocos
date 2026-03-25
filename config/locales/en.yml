@@ -8,7 +8,6 @@ en:
       my_profile: "My Profile"
       listings: "Listings"
       members: "Members"
-      my_listings: "My Listings"
       exchanges: "Exchanges"
       admin: "Admin"
       sign_out: "Sign out"
@@ -139,10 +138,10 @@ en:
       create_one: "Create one"
     new:
       title: "New listing"
-      back: "Back to my listings"
+      back: "Back to my profile"
     edit:
       title: "Edit listing"
-      back: "Back to my listings"
+      back: "Back to my profile"
     kinds:
       offer: "Offer"
       request: "Request"

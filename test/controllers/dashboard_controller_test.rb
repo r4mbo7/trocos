@@ -58,4 +58,36 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select ".navbar-brand a.navbar-item strong", text: "TrocOS"
   end
+
+  test "show displays user listings as cards" do
+    listing = listings(:alice_offer)
+    get root_path
+    assert_response :success
+    assert_select ".box", text: /#{listing.title}/
+  end
+
+  test "show displays listing management actions" do
+    get root_path
+    assert_response :success
+    assert_select "a[href='#{edit_listing_path(listings(:alice_offer))}']"
+  end
+
+  test "show displays new listing button" do
+    get root_path
+    assert_response :success
+    assert_select "a[href='#{new_listing_path}']"
+  end
+
+  test "show displays no listings message when user has none" do
+    @user.listings.destroy_all
+    get root_path
+    assert_response :success
+    assert_select "p.has-text-grey", text: /#{I18n.t('listings.my_listings.no_listings')}/
+  end
+
+  test "navbar does not show My Listings link" do
+    get root_path
+    assert_response :success
+    assert_select ".navbar-item", text: I18n.t("listings.my_listings.title"), count: 0
+  end
 end
