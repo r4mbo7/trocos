@@ -1,16 +1,15 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  // Base URL for GitLab Pages project: https://cdlr75.gitlab.io/trocos/
-  // Update this if a custom domain is configured later.
-  base: '/trocos/',
+  // Base URL for GitLab Pages: https://trocos-e41bf3.gitlab.io/
+  base: '/',
 
   // VitePress writes to public-site/ (avoids conflict with Rails' public/ directory).
   // The GitLab Pages CI job renames public-site/ → public/ before declaring the artifact.
   outDir: '../public-site',
 
   head: [
-    ['link', { rel: 'icon', href: '/trocos/logo.svg', type: 'image/svg+xml' }],
+    ['link', { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' }],
   ],
 
   locales: {

@@ -41,11 +41,9 @@ pages:
         - site/package-lock.json
     paths:
       - site/node_modules/
-  before_script:
-    - cd site && npm ci
   script:
-    - npx vitepress build .
-    - mv ../public-site ../public
+    - cd site && npm ci && npx vitepress build .
+    - rm -rf public && mv public-site public
   artifacts:
     paths:
       - public
