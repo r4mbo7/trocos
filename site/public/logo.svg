@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- Right arrow (top) -->
+  <path d="M80 20 L46 0 L46 12 L0 12 L0 28 L46 28 L46 40 Z"
+        fill="#F59E0B" stroke="#000000" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Left arrow (bottom) -->
+  <path d="M0 60 L34 40 L34 52 L80 52 L80 68 L34 68 L34 80 Z"
+        fill="#F59E0B" stroke="#000000" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

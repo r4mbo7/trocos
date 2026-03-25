@@ -1,5 +1,6 @@
 stages:
   - test
+  - pages
 
 variables:
   POSTGRES_DB: trocos_test
@@ -30,3 +31,23 @@ tests:
   script:
     - bundle exec rails db:schema:load
     - bundle exec rails test
+
+pages:
+  image: node:24-alpine
+  stage: pages
+  cache:
+    key:
+      files:
+        - site/package-lock.json
+    paths:
+      - site/node_modules/
+  before_script:
+    - cd site && npm ci
+  script:
+    - npx vitepress build .
+    - mv ../public-site ../public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
