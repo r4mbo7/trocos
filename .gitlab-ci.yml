@@ -43,7 +43,7 @@ pages:
       - site/node_modules/
   script:
     - cd site && npm ci && npx vitepress build .
-    - rm -rf public && mv public-site public
+    - rm -rf ../public && mv ../public-site ../public
   artifacts:
     paths:
       - public
