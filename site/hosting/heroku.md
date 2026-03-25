@@ -10,7 +10,16 @@ Sign up at [heroku.com](https://heroku.com) and create a new application from th
 heroku create trocos
 ```
 
-## 2. Add Heroku Postgres
+## 2. Set buildpacks
+
+TrocOS needs both Node.js (for CSS compilation) and Ruby buildpacks. Node.js must come first:
+
+```sh
+heroku buildpacks:add --index 1 heroku/nodejs --app trocos
+heroku buildpacks:add --index 2 heroku/ruby --app trocos
+```
+
+## 3. Add Heroku Postgres
 
 ```sh
 heroku addons:create heroku-postgresql:essential-0 --app trocos
@@ -18,7 +27,7 @@ heroku addons:create heroku-postgresql:essential-0 --app trocos
 
 This provisions a PostgreSQL database and sets `DATABASE_URL` automatically.
 
-## 3. Set config vars
+## 4. Set config vars
 
 ```sh
 heroku config:set RAILS_ENV=production --app trocos
@@ -35,7 +44,7 @@ heroku config:set SLACK_CLIENT_ID=... SLACK_CLIENT_SECRET=... --app trocos
 
 See the [OAuth Setup](/oauth) guide to create these app credentials.
 
-## 4. Deploy
+## 5. Deploy
 
 Connect your GitLab or GitHub repo from the Heroku dashboard (Settings → Deploy), or push directly:
 
@@ -44,17 +53,16 @@ heroku git:remote --app trocos
 git push heroku main
 ```
 
-Heroku runs migrations automatically during deploy.
-
-## 5. Initial setup
+## 6. Run migrations and initial setup
 
 ```sh
+heroku run bundle exec rails db:migrate --app trocos
 heroku run bundle exec rails trocos:setup --app trocos
 ```
 
-This creates your first admin account.
+`trocos:setup` creates your first admin account.
 
-## 6. Open your app
+## 7. Open your app
 
 ```sh
 heroku open --app trocos
