@@ -9,20 +9,21 @@ variables:
   RAILS_ENV: test
   BUNDLE_WITHOUT: ""
 
-.ruby_base:
+rubocop:
   image: ruby:3.2
+  stage: test
   before_script:
     - bundle install --jobs 4 --retry 3
-
-rubocop:
-  extends: .ruby_base
-  stage: test
   script:
     - bundle exec rubocop
 
 tests:
-  extends: .ruby_base
+  image: ruby:3.2
   stage: test
+  before_script:
+    - curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+    - apt-get install -y nodejs
+    - bundle install --jobs 4 --retry 3
   services:
     - name: postgres:16
       alias: postgres
