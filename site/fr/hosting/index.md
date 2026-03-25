@@ -21,7 +21,7 @@ Avant de déployer, vous aurez besoin de :
 
 - Un [compte GitLab](https://gitlab.com) et un fork du [dépôt TrocOS](https://gitlab.com/cdlr75/trocos)
 - Une base de données PostgreSQL (fournie comme extension sur les plateformes PaaS)
-- Une `RAILS_MASTER_KEY` (trouvée dans `config/master.key` après avoir cloné le dépôt)
+- Des identifiants OAuth pour les fournisseurs que vous souhaitez activer (optionnel — voir [Configuration OAuth](/fr/oauth))
 
 ## Étapes suivantes
 
