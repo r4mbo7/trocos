@@ -1,7 +1,7 @@
 ---
 title: "feat: Add public documentation site with GitLab Pages"
 type: feat
-status: active
+status: completed
 date: 2026-03-25
 origin: docs/brainstorms/2026-03-25-public-documentation-requirements.md
 ---
