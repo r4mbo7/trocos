@@ -42,7 +42,6 @@ builder:
 
 env:
   secret:
-    - RAILS_MASTER_KEY
     - DATABASE_URL
   clear:
     RAILS_ENV: production
@@ -69,7 +68,6 @@ This file is sourced before every deploy. **Do not commit it to git.**
 ```bash
 # .kamal/secrets
 KAMAL_REGISTRY_PASSWORD=your_registry_password
-RAILS_MASTER_KEY=$(cat config/master.key)
 POSTGRES_PASSWORD=choose_a_strong_password
 DATABASE_URL="postgres://trocos:${POSTGRES_PASSWORD}@trocos-postgres/trocos_production"
 ```

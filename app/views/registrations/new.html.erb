@@ -52,19 +52,19 @@
           <%= t("registrations.new.already_have_account") %> <%= link_to t("registrations.new.sign_in"), new_session_path %>
         </div>
 
-        <% if Rails.application.credentials.dig(:github, :client_id).present? ||
-              Rails.application.credentials.dig(:discord, :client_id).present? ||
-              Rails.application.credentials.dig(:slack, :client_id).present? %>
+        <% if ENV["GITHUB_CLIENT_ID"].present? ||
+              ENV["DISCORD_CLIENT_ID"].present? ||
+              ENV["SLACK_CLIENT_ID"].present? %>
           <hr>
           <p class="has-text-centered has-text-grey mb-3"><%= t("registrations.new.or_sign_up_with") %></p>
           <div class="buttons is-centered">
-            <% if Rails.application.credentials.dig(:github, :client_id).present? %>
+            <% if ENV["GITHUB_CLIENT_ID"].present? %>
               <%= button_to "GitHub", "/auth/github", method: :post, class: "button" %>
             <% end %>
-            <% if Rails.application.credentials.dig(:discord, :client_id).present? %>
+            <% if ENV["DISCORD_CLIENT_ID"].present? %>
               <%= button_to "Discord", "/auth/discord", method: :post, class: "button" %>
             <% end %>
-            <% if Rails.application.credentials.dig(:slack, :client_id).present? %>
+            <% if ENV["SLACK_CLIENT_ID"].present? %>
               <%= button_to "Slack", "/auth/slack_openid", method: :post, class: "button" %>
             <% end %>
           </div>

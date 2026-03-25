@@ -59,21 +59,20 @@ bin/dev
 
 ## OAuth Configuration
 
-Store OAuth credentials in Rails credentials (`bin/rails credentials:edit`):
+OAuth providers are configured via environment variables. Only set the ones you want to enable:
 
-```yaml
-github:
-  client_id: xxx
-  client_secret: xxx
-discord:
-  client_id: xxx
-  client_secret: xxx
-slack:
-  client_id: xxx
-  client_secret: xxx
+```sh
+GITHUB_CLIENT_ID=xxx
+GITHUB_CLIENT_SECRET=xxx
+
+DISCORD_CLIENT_ID=xxx
+DISCORD_CLIENT_SECRET=xxx
+
+SLACK_CLIENT_ID=xxx
+SLACK_CLIENT_SECRET=xxx
 ```
 
-OAuth buttons only appear when credentials are configured. The app works fine with email/password only.
+OAuth buttons only appear when the corresponding variables are set. The app works fine with email/password only.
 
 ## How Exchanges Work
 
