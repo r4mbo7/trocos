@@ -38,3 +38,11 @@
 !/app/assets/builds/.keep
 
 /node_modules
+
+# VitePress documentation site
+/site/node_modules/
+/site/.vitepress/cache/
+/site/.vitepress/dist/
+
+# Built VitePress output (generated locally and in CI; not committed)
+/public-site/
