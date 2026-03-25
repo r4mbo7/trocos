@@ -60,9 +60,9 @@ fr:
 
   layouts:
     navbar:
+      my_profile: "Mon profil"
       listings: "Annonces"
       members: "Membres"
-      my_listings: "Mes annonces"
       exchanges: "Échanges"
       admin: "Admin"
       sign_out: "Déconnexion"
@@ -74,9 +74,14 @@ fr:
 
   dashboard:
     show:
-      welcome: "Bienvenue, %{name}"
+      title: "Mon profil"
       your_balance: "Votre solde"
       pending_exchanges: "Échanges en attente"
+      edit_profile: "Modifier le profil"
+      browse_listings: "Parcourir les annonces"
+      no_bio: "Pas encore de bio"
+      no_link: "Pas encore de lien"
+      member_since: "Membre depuis %{date}"
       awaiting_confirmation:
         one: "Vous avez 1 échange en attente de votre confirmation."
         other: "Vous avez %{count} échanges en attente de votre confirmation."
@@ -188,10 +193,10 @@ fr:
       create_one: "Créer une annonce"
     new:
       title: "Nouvelle annonce"
-      back: "Retour à mes annonces"
+      back: "Retour à mon profil"
     edit:
       title: "Modifier l'annonce"
-      back: "Retour à mes annonces"
+      back: "Retour à mon profil"
     kinds:
       offer: "Offre"
       request: "Demande"

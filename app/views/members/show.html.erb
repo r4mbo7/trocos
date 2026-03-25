@@ -20,24 +20,7 @@
         <h3 class="title is-5"><%= t("members.show.listings") %></h3>
         <% if @listings.any? %>
           <% @listings.each do |listing| %>
-            <div class="box">
-              <div class="level">
-                <div class="level-left">
-                  <div>
-                    <p class="is-size-5 has-text-weight-bold"><%= listing.title %></p>
-                    <div class="tags mt-1">
-                      <span class="tag <%= listing.offer? ? 'is-success' : 'is-info' %>"><%= t("listings.kinds.#{listing.kind}") %></span>
-                      <% listing.categories.each do |category| %>
-                        <span class="tag"><%= category.name %></span>
-                      <% end %>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <% if listing.description.present? %>
-                <%= simple_format(listing.description) %>
-              <% end %>
-            </div>
+            <%= render "listings/listing_card", listing: listing, management: false, interest_counts: {} %>
           <% end %>
         <% else %>
           <p class="has-text-grey"><%= t("members.show.no_listings") %></p>

@@ -39,7 +39,7 @@ class InterestsController < ApplicationController
   def dismiss
     @interest = Interest.active.joins(:listing).where(listings: { user_id: current_user.id }).find(params[:id])
     @interest.dismissed!
-    redirect_to my_listings_path, notice: t("interests.dismiss.success")
+    redirect_to root_path, notice: t("interests.dismiss.success")
   end
 
   private

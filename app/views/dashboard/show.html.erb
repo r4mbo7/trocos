@@ -1,62 +1,119 @@
+<% content_for(:title) { t("dashboard.show.title") } %>
+
 <section class="section">
   <div class="container">
-    <h1 class="title"><%= t("dashboard.show.welcome", name: Current.session.user.name) %></h1>
-
     <div class="columns">
       <div class="column is-4">
-        <div class="box has-text-centered">
-          <p class="heading"><%= t("dashboard.show.your_balance") %></p>
-          <p class="title"><%= format_hours(Current.session.user.time_balance) %></p>
+        <div class="box">
+          <h2 class="title is-4"><%= Current.session.user.name %></h2>
+
+          <% if Current.session.user.bio.present? %>
+            <p class="mb-4"><%= simple_format(Current.session.user.bio) %></p>
+          <% else %>
+            <p class="mb-4 has-text-grey">
+              <%= t("dashboard.show.no_bio") %>
+            </p>
+          <% end %>
+
+          <% if Current.session.user.external_profile_url.present? %>
+            <p class="mb-4">
+              <%= link_to Current.session.user.external_profile_url, Current.session.user.external_profile_url, target: "_blank", rel: "noopener" %>
+            </p>
+          <% else %>
+            <p class="mb-4 has-text-grey">
+              <%= t("dashboard.show.no_link") %>
+            </p>
+          <% end %>
+
+          <p class="is-size-7 has-text-grey mt-4">
+            <%= t("dashboard.show.member_since", date: l(Current.session.user.created_at, format: "%B %Y")) %>
+          </p>
+
+          <div class="mt-4">
+            <%= link_to t("dashboard.show.edit_profile"), edit_profile_path, class: "button is-light is-fullwidth" %>
+          </div>
         </div>
       </div>
-      <div class="column is-4">
-        <div class="box has-text-centered">
-          <p class="heading"><%= t("dashboard.show.pending_exchanges") %></p>
-          <p class="title"><%= @pending_exchanges.size %></p>
+
+      <div class="column is-8">
+        <div class="level mb-4">
+          <div class="level-left">
+            <h3 class="title is-5"><%= t("listings.my_listings.title") %></h3>
+          </div>
+          <div class="level-right">
+            <%= link_to t("listings.my_listings.new_listing"), new_listing_path, class: "button is-primary" %>
+          </div>
         </div>
-      </div>
-      <div class="column is-4">
-        <div class="box has-text-centered">
-          <p class="heading"><%= t("interests.dashboard.title") %></p>
-          <p class="title"><%= @interests.size %></p>
+
+        <% if @listings.any? %>
+          <% @listings.each do |listing| %>
+            <%= render "listings/listing_card", listing: listing, management: true, interest_counts: @interest_counts %>
+          <% end %>
+        <% else %>
+          <p class="has-text-grey mb-5"><%= t("listings.my_listings.no_listings") %> <%= link_to t("listings.my_listings.create_one"), new_listing_path %>.</p>
+        <% end %>
+
+        <div class="mb-5">
+          <%= link_to t("dashboard.show.browse_listings"), listings_path, class: "button is-primary is-medium" %>
         </div>
+
+        <div class="columns">
+          <div class="column is-4">
+            <div class="box has-text-centered">
+              <p class="heading"><%= t("dashboard.show.your_balance") %></p>
+              <p class="title"><%= format_hours(Current.session.user.time_balance) %></p>
+            </div>
+          </div>
+          <div class="column is-4">
+            <div class="box has-text-centered">
+              <p class="heading"><%= t("dashboard.show.pending_exchanges") %></p>
+              <p class="title"><%= @pending_exchanges.size %></p>
+            </div>
+          </div>
+          <div class="column is-4">
+            <div class="box has-text-centered">
+              <p class="heading"><%= t("interests.dashboard.title") %></p>
+              <p class="title"><%= @interests.size %></p>
+            </div>
+          </div>
+        </div>
+
+        <% pending_confirmations = @pending_exchanges.select { |e| e.needs_confirmation_from?(Current.session.user) } %>
+        <% if pending_confirmations.any? %>
+          <div class="notification is-warning is-light">
+            <strong><%= t("dashboard.show.awaiting_confirmation", count: pending_confirmations.size) %></strong>
+            <%= link_to t("dashboard.show.view_exchanges"), exchanges_path %>
+          </div>
+        <% end %>
+
+        <% if @interests.any? %>
+          <h2 class="subtitle mt-5"><%= t("interests.dashboard.title") %></h2>
+          <table class="table is-fullwidth is-striped">
+            <thead>
+              <tr>
+                <th><%= t("interests.dashboard.listing") %></th>
+                <th><%= t("interests.dashboard.author") %></th>
+                <th><%= t("interests.dashboard.date") %></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @interests.each do |interest| %>
+                <tr>
+                  <td><%= interest.listing.title %></td>
+                  <td><%= link_to interest.listing.user.name, member_path(interest.listing.user) %></td>
+                  <td><%= l interest.created_at, format: :short %></td>
+                  <td class="has-text-right">
+                    <%= button_to t("interests.dashboard.withdraw"), withdraw_interest_path(interest), method: :patch, class: "button is-small is-warning is-outlined", form: { data: { turbo_confirm: t("interests.dashboard.withdraw_confirm") } } %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        <% else %>
+          <p class="has-text-grey mt-5"><%= t("interests.dashboard.no_interests") %></p>
+        <% end %>
       </div>
     </div>
-
-    <% pending_confirmations = @pending_exchanges.select { |e| e.needs_confirmation_from?(Current.session.user) } %>
-    <% if pending_confirmations.any? %>
-      <div class="notification is-warning is-light">
-        <strong><%= t("dashboard.show.awaiting_confirmation", count: pending_confirmations.size) %></strong>
-        <%= link_to t("dashboard.show.view_exchanges"), exchanges_path %>
-      </div>
-    <% end %>
-
-    <% if @interests.any? %>
-      <h2 class="subtitle mt-5"><%= t("interests.dashboard.title") %></h2>
-      <table class="table is-fullwidth is-striped">
-        <thead>
-          <tr>
-            <th><%= t("interests.dashboard.listing") %></th>
-            <th><%= t("interests.dashboard.author") %></th>
-            <th><%= t("interests.dashboard.date") %></th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <% @interests.each do |interest| %>
-            <tr>
-              <td><%= interest.listing.title %></td>
-              <td><%= link_to interest.listing.user.name, member_path(interest.listing.user) %></td>
-              <td><%= l interest.created_at, format: :short %></td>
-              <td class="has-text-right">
-                <%= button_to t("interests.dashboard.withdraw"), withdraw_interest_path(interest), method: :patch, class: "button is-small is-warning is-outlined", form: { data: { turbo_confirm: t("interests.dashboard.withdraw_confirm") } } %>
-              </td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
-    <% else %>
-      <p class="has-text-grey mt-5"><%= t("interests.dashboard.no_interests") %></p>
-    <% end %>
   </div>
 </section>

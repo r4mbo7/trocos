@@ -4,3 +4,6 @@ inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 AllCops:
   Exclude:
     - db/migrate/20260310165757_create_double_entry_tables.rb
+    - db/migrate/20260318062018_create_categories_listings_join_table.rb
+    - "**/*.erb"
+    - "**/*.yml"

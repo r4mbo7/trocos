@@ -13,11 +13,6 @@ class ListingsController < ApplicationController
     @user_interest_listing_ids = Current.session&.user&.interests&.active&.pluck(:listing_id) || []
   end
 
-  def my_listings
-    @listings = Current.session.user.listings.includes(:categories, interests: :user).recent
-    @interest_counts = Interest.active.where(listing_id: @listings.select(:id)).group(:listing_id).count
-  end
-
   def new
     @listing = Current.session.user.listings.build
     @categories = Category.ordered
@@ -26,7 +21,7 @@ class ListingsController < ApplicationController
   def create
     @listing = Current.session.user.listings.build(listing_params)
     if @listing.save
-      redirect_to my_listings_path, notice: t("listings.create.success")
+      redirect_to root_path, notice: t("listings.create.success")
     else
       @categories = Category.ordered
       render :new, status: :unprocessable_entity
@@ -39,7 +34,7 @@ class ListingsController < ApplicationController
 
   def update
     if @listing.update(listing_params)
-      redirect_to my_listings_path, notice: t("listings.update.success")
+      redirect_to root_path, notice: t("listings.update.success")
     else
       @categories = Category.ordered
       render :edit, status: :unprocessable_entity
@@ -48,12 +43,12 @@ class ListingsController < ApplicationController
 
   def destroy
     @listing.destroy
-    redirect_to my_listings_path, notice: t("listings.destroy.success")
+    redirect_to root_path, notice: t("listings.destroy.success")
   end
 
   def toggle
     @listing.update!(active: !@listing.active?)
-    redirect_to my_listings_path, notice: t(@listing.active? ? "listings.toggle.activated" : "listings.toggle.deactivated")
+    redirect_to root_path, notice: t(@listing.active? ? "listings.toggle.activated" : "listings.toggle.deactivated")
   end
 
   private
