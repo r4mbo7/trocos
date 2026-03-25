@@ -9,6 +9,10 @@ export default defineConfig({
   // The GitLab Pages CI job renames public-site/ → public/ before declaring the artifact.
   outDir: '../public-site',
 
+  head: [
+    ['link', { rel: 'icon', href: '/trocos/logo.svg', type: 'image/svg+xml' }],
+  ],
+
   locales: {
     root: {
       label: 'English',
