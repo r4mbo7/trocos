@@ -23,6 +23,8 @@ module Trocos
     #
     config.i18n.available_locales = %i[en fr]
     config.i18n.default_locale = :en
+
+    config.active_storage.variant_processor = :disabled
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
   end
