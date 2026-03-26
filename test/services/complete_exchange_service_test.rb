@@ -1,6 +1,6 @@
 require "test_helper"
 
-class CompleteExchangeServiceTest < ActiveSupport::TestCase
+class TransferTimeBalanceTest < ActiveSupport::TestCase
   self.use_transactional_tests = false
 
   setup do
@@ -23,7 +23,7 @@ class CompleteExchangeServiceTest < ActiveSupport::TestCase
   end
 
   test "transfers balance from receiver to provider" do
-    CompleteExchangeService.call(@exchange)
+    @exchange.send(:transfer_time_balance!)
 
     provider_balance = DoubleEntry.account(:time_balance, scope: @alice).balance
     receiver_balance = DoubleEntry.account(:time_balance, scope: @bob).balance
@@ -32,16 +32,9 @@ class CompleteExchangeServiceTest < ActiveSupport::TestCase
     assert_equal(-200, receiver_balance.cents)
   end
 
-  test "raises if exchange is not completed" do
-    @exchange.update_column(:status, Exchange.statuses[:pending])
-    assert_raises(RuntimeError, "Exchange is not completed") do
-      CompleteExchangeService.call(@exchange.reload)
-    end
-  end
-
   test "idempotent — does not double transfer" do
-    CompleteExchangeService.call(@exchange)
-    CompleteExchangeService.call(@exchange)
+    @exchange.send(:transfer_time_balance!)
+    @exchange.send(:transfer_time_balance!)
 
     provider_balance = DoubleEntry.account(:time_balance, scope: @alice).balance
     assert_equal 200, provider_balance.cents

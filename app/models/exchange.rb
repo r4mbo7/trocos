@@ -24,13 +24,12 @@ class Exchange < ApplicationRecord
   validate :provider_and_receiver_differ
   validate :creator_must_be_participant
 
-  scope :pending_for, ->(user) {
-    where(status: [ :pending, :provider_confirmed, :receiver_confirmed ])
-      .where("provider_id = ? OR receiver_id = ?", user.id, user.id)
-  }
-
   scope :involving, ->(user) {
     where("provider_id = ? OR receiver_id = ?", user.id, user.id)
+  }
+
+  scope :pending_for, ->(user) {
+    involving(user).where(status: [ :pending, :provider_confirmed, :receiver_confirmed ])
   }
 
   scope :recent, -> { order(created_at: :desc) }
@@ -54,7 +53,7 @@ class Exchange < ApplicationRecord
         attrs = confirmation_attrs(user, new_status)
         update!(attrs)
 
-        CompleteExchangeService.call(self)
+        transfer_time_balance!
       end
     else
       with_lock do
@@ -114,5 +113,19 @@ class Exchange < ApplicationRecord
     unless created_by_id == provider_id || created_by_id == receiver_id
       errors.add(:base, "You must be a participant in this exchange")
     end
+  end
+
+  def transfer_time_balance!
+    return if DoubleEntry::Line.where("metadata ->> 'exchange_id' = ?", id.to_s).exists?
+
+    amount_in_cents = (hours * 100).round(0).to_i
+
+    DoubleEntry.transfer(
+      Money.new(amount_in_cents),
+      from: DoubleEntry.account(:time_balance, scope: receiver),
+      to: DoubleEntry.account(:time_balance, scope: provider),
+      code: :exchange,
+      metadata: { exchange_id: id }
+    )
   end
 end
