@@ -7,3 +7,4 @@ AllCops:
     - db/migrate/20260318062018_create_categories_listings_join_table.rb
     - "**/*.erb"
     - "**/*.yml"
+    - "site/**/*"

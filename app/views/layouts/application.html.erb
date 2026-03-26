@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="<%= I18n.locale %>"<% if (theme = Current.session&.user&.theme) && theme != "system" %> data-theme="<%= theme %>"<% end %>>
+<html lang="<%= I18n.locale %>"<% if (theme = current_user&.theme) && theme != "system" %> data-theme="<%= theme %>"<% end %>>
   <head>
     <title><%= content_for(:title) || "TrocOS" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -45,10 +45,10 @@
         <div class="navbar-item">
           <% if authenticated? %>
             <div class="buttons">
-              <% if Current.session&.user&.admin? %>
+              <% if current_user&.admin? %>
                 <%= link_to t("layouts.navbar.admin"), admin_dashboard_path, class: "button is-small is-info" %>
               <% end %>
-              <%= link_to Current.session&.user&.name, edit_profile_path, class: "navbar-item has-text-white" %>
+              <%= link_to current_user&.name, edit_profile_path, class: "navbar-item has-text-white" %>
               <%= button_to t("layouts.navbar.sign_out"), session_path, method: :delete, class: "button is-light is-small" %>
             </div>
           <% else %>

@@ -1,7 +1,9 @@
 module Admin
   class ExchangesController < BaseController
+    include Pagy::Method
+
     def index
-      @exchanges = Exchange.includes(:provider, :receiver, :listing).recent
+      @pagy, @exchanges = pagy(:offset, Exchange.includes(:provider, :receiver, :listing).recent)
     end
   end
 end

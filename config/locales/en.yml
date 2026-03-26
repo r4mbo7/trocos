@@ -272,6 +272,7 @@ en:
         deactivate_confirm: "Deactivate %{name}? Their pending exchanges will be cancelled."
       deactivate:
         success: "%{name} has been deactivated."
+        cannot_self: "You cannot deactivate yourself."
       reactivate:
         success: "%{name} has been reactivated."
     categories:

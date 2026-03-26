@@ -12,7 +12,7 @@ class Exchange < ApplicationRecord
     cancelled: 4
   }
 
-  validates :hours, presence: true, numericality: { greater_than: 0 }
+  validates :hours, presence: true, numericality: { greater_than: 0, less_than_or_equal_to: 24 }
 
   def minutes
     (hours * 60).round if hours

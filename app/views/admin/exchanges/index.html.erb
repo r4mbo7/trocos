@@ -34,6 +34,8 @@
           <% end %>
         </tbody>
       </table>
+
+      <%== @pagy.series_nav if @pagy.pages > 1 %>
     <% else %>
       <p class="has-text-grey"><%= t("exchanges.index.no_exchanges") %></p>
     <% end %>

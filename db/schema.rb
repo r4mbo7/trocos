@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_18_062018) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_26_114620) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -85,6 +85,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_18_062018) do
     t.index ["listing_id"], name: "index_exchanges_on_listing_id"
     t.index ["provider_id"], name: "index_exchanges_on_provider_id"
     t.index ["receiver_id"], name: "index_exchanges_on_receiver_id"
+    t.index ["status", "provider_id"], name: "index_exchanges_on_status_and_provider_id"
+    t.index ["status", "receiver_id"], name: "index_exchanges_on_status_and_receiver_id"
+    t.index ["status"], name: "index_exchanges_on_status"
   end
 
   create_table "identities", force: :cascade do |t|
@@ -127,6 +130,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_18_062018) do
     t.string "title", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+    t.index ["active"], name: "index_listings_on_active_true", where: "(active = true)"
     t.index ["user_id"], name: "index_listings_on_user_id"
   end
 
@@ -151,6 +155,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_18_062018) do
     t.integer "role", default: 0, null: false
     t.string "theme", default: "system", null: false
     t.datetime "updated_at", null: false
+    t.index ["active"], name: "index_users_on_active_true", where: "(active = true)"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 

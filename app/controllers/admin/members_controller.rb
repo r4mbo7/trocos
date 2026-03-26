@@ -1,14 +1,29 @@
 module Admin
   class MembersController < BaseController
+    include Pagy::Method
+
     def index
-      @members = User.order(:name)
+      @pagy, @members = pagy(:offset, User.order(:name))
     end
 
     def deactivate
       @user = User.find(params[:id])
-      @user.update!(active: false)
-      @user.provided_exchanges.where.not(status: [ :completed, :cancelled ]).update_all(status: :cancelled, cancelled_at: Time.current)
-      @user.received_exchanges.where.not(status: [ :completed, :cancelled ]).update_all(status: :cancelled, cancelled_at: Time.current)
+
+      if @user == current_user
+        redirect_to admin_members_path, alert: t("admin.members.deactivate.cannot_self")
+        return
+      end
+
+      ActiveRecord::Base.transaction do
+        @user.update!(active: false)
+        @user.provided_exchanges.where.not(status: [ :completed, :cancelled ]).find_each do |exchange|
+          exchange.update!(status: :cancelled, cancelled_at: Time.current)
+        end
+        @user.received_exchanges.where.not(status: [ :completed, :cancelled ]).find_each do |exchange|
+          exchange.update!(status: :cancelled, cancelled_at: Time.current)
+        end
+      end
+
       redirect_to admin_members_path, notice: t("admin.members.deactivate.success", name: @user.name)
     end
 

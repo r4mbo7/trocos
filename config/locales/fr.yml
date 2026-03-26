@@ -327,6 +327,7 @@ fr:
         deactivate_confirm: "Désactiver %{name} ? Ses échanges en attente seront annulés."
       deactivate:
         success: "%{name} a été désactivé."
+        cannot_self: "Vous ne pouvez pas vous désactiver vous-même."
       reactivate:
         success: "%{name} a été réactivé."
     categories:

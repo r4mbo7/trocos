@@ -5,7 +5,7 @@ module Admin
     private
 
     def require_admin
-      unless Current.session&.user&.admin?
+      unless current_user&.admin?
         redirect_to root_path, alert: t("admin.not_authorized")
       end
     end

@@ -48,10 +48,6 @@ class InterestsController < ApplicationController
     @listing = Listing.active.find(params[:listing_id])
   end
 
-  def current_user
-    Current.session.user
-  end
-
   def interest_params
     params.fetch(:interest, {}).permit(:message)
   end

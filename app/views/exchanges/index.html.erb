@@ -39,7 +39,7 @@
                 <% end %>
               </td>
               <td class="has-text-right">
-                <% if exchange.needs_confirmation_from?(Current.session.user) %>
+                <% if exchange.needs_confirmation_from?(current_user) %>
                   <%= button_to t("exchanges.index.confirm"), confirm_exchange_path(exchange), method: :patch, class: "button is-small is-success" %>
                 <% end %>
                 <% unless exchange.completed? || exchange.cancelled? %>
@@ -50,6 +50,8 @@
           <% end %>
         </tbody>
       </table>
+
+      <%== @pagy.series_nav if @pagy.pages > 1 %>
     <% else %>
       <p class="has-text-grey"><%= t("exchanges.index.no_exchanges") %> <%= link_to t("exchanges.index.create_one"), new_exchange_path %>.</p>
     <% end %>

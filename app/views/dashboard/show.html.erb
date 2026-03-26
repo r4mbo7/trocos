@@ -5,19 +5,19 @@
     <div class="columns">
       <div class="column is-4">
         <div class="box">
-          <h2 class="title is-4"><%= Current.session.user.name %></h2>
+          <h2 class="title is-4"><%= current_user.name %></h2>
 
-          <% if Current.session.user.bio.present? %>
-            <p class="mb-4"><%= simple_format(Current.session.user.bio) %></p>
+          <% if current_user.bio.present? %>
+            <p class="mb-4"><%= simple_format(current_user.bio) %></p>
           <% else %>
             <p class="mb-4 has-text-grey">
               <%= t("dashboard.show.no_bio") %>
             </p>
           <% end %>
 
-          <% if Current.session.user.external_profile_url.present? %>
+          <% if current_user.external_profile_url.present? %>
             <p class="mb-4">
-              <%= link_to Current.session.user.external_profile_url, Current.session.user.external_profile_url, target: "_blank", rel: "noopener" %>
+              <%= link_to current_user.external_profile_url, current_user.external_profile_url, target: "_blank", rel: "noopener" %>
             </p>
           <% else %>
             <p class="mb-4 has-text-grey">
@@ -26,7 +26,7 @@
           <% end %>
 
           <p class="is-size-7 has-text-grey mt-4">
-            <%= t("dashboard.show.member_since", date: l(Current.session.user.created_at, format: "%B %Y")) %>
+            <%= t("dashboard.show.member_since", date: l(current_user.created_at, format: "%B %Y")) %>
           </p>
 
           <div class="mt-4">
@@ -61,7 +61,7 @@
           <div class="column is-4">
             <div class="box has-text-centered">
               <p class="heading"><%= t("dashboard.show.your_balance") %></p>
-              <p class="title"><%= format_hours(Current.session.user.time_balance) %></p>
+              <p class="title"><%= format_hours(current_user.time_balance) %></p>
             </div>
           </div>
           <div class="column is-4">
@@ -78,7 +78,7 @@
           </div>
         </div>
 
-        <% pending_confirmations = @pending_exchanges.select { |e| e.needs_confirmation_from?(Current.session.user) } %>
+        <% pending_confirmations = @pending_exchanges.select { |e| e.needs_confirmation_from?(current_user) } %>
         <% if pending_confirmations.any? %>
           <div class="notification is-warning is-light">
             <strong><%= t("dashboard.show.awaiting_confirmation", count: pending_confirmations.size) %></strong>

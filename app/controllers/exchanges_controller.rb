@@ -1,8 +1,10 @@
 class ExchangesController < ApplicationController
+  include Pagy::Method
+
   before_action :set_exchange, only: [ :confirm, :cancel ]
 
   def index
-    @exchanges = Exchange.involving(current_user).includes(:provider, :receiver, :listing).recent
+    @pagy, @exchanges = pagy(:offset, Exchange.involving(current_user).includes(:provider, :receiver, :listing).recent)
   end
 
   def new
@@ -62,10 +64,6 @@ class ExchangesController < ApplicationController
 
   def set_exchange
     @exchange = Exchange.involving(current_user).find(params[:id])
-  end
-
-  def current_user
-    Current.session.user
   end
 
   def exchange_params

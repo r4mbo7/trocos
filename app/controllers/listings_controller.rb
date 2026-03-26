@@ -10,16 +10,16 @@ class ListingsController < ApplicationController
     listings = listings.joins(:categories).where(categories: { id: params[:category_id] }) if params[:category_id].present?
     @pagy, @listings = pagy(:offset, listings)
     @categories = Category.ordered
-    @user_interest_listing_ids = Current.session&.user&.interests&.active&.pluck(:listing_id) || []
+    @user_interest_listing_ids = current_user&.interests&.active&.pluck(:listing_id) || []
   end
 
   def new
-    @listing = Current.session.user.listings.build
+    @listing = current_user.listings.build
     @categories = Category.ordered
   end
 
   def create
-    @listing = Current.session.user.listings.build(listing_params)
+    @listing = current_user.listings.build(listing_params)
     if @listing.save
       redirect_to root_path, notice: t("listings.create.success")
     else
@@ -58,7 +58,7 @@ class ListingsController < ApplicationController
   end
 
   def authorize_listing!
-    unless @listing.user_id == Current.session.user.id
+    unless @listing.user_id == current_user.id
       redirect_to listings_path, alert: t("listings.not_authorized")
     end
   end
